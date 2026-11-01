@@ -4,30 +4,27 @@
 
 Zehn aktive Fähigkeitsplätze, ein separater Basisangriff und drei Gegenstandsplätze für Dungeon Settlers.
 
-**Version 1.0.2 für BepInEx und MelonLoader: die funktionsvollständige 1.0, angepasst an das Spielupdate DS_B.0.4.29.**
+**Version 1.0.3 für BepInEx, für das Spielupdate DS_B.0.4.29.**
 
 ## Downloads
 
-Lade das eigenständige Mod-Paket für deinen installierten Loader herunter:
-
 | Loader | Mod-Paket |
 | --- | --- |
-| BepInEx | [Extended-Hotbar-BepInEx-1.0.2.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.2/Extended-Hotbar-BepInEx-1.0.2.zip) |
-| MelonLoader | [Extended-Hotbar-1.0.2.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.2/Extended-Hotbar-1.0.2.zip) |
+| BepInEx | [Extended-Hotbar-BepInEx-1.0.3.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.3/Extended-Hotbar-BepInEx-1.0.3.zip) |
 
-Diese Links führen direkt zu den jeweiligen Mod-ZIPs. Die automatisch erzeugten Quellcode-Archive sind keine Installationspakete.
+Der Link führt direkt zum Mod-ZIP. Die automatisch erzeugten Quellcode-Archive sind keine Installationspakete.
 
-Nur das MelonLoader-Paket enthält den optionalen Demo-Spielstand DS_B.0.4.17. Er wird nicht automatisch importiert und ist für die Mod nicht erforderlich.
+Ab 1.0.3 gibt es nur noch die BepInEx-Ausgabe. Für MelonLoader bleibt [Extended-Hotbar-1.0.2.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.2/Extended-Hotbar-1.0.2.zip) die letzte Fassung. Sie läuft auf demselben Spielbuild, wird aber nicht weiter gepflegt.
 
 ## Voraussetzungen und Installation
 
 - Windows x64 und Dungeon Settlers **Steam-Build 25846389 (DS_B.0.4.29)**. Für die ältere Spielversion DS_B.0.4.23 bleibt 1.0.1 passend. Bei einem anderen Spielbuild schaltet sich die Hotbar mit einer Warnung ab.
-- Separat installiertes **BepInEx 6 Unity IL2CPP x64**, getestet mit **6.0.0-be.788+5b766a3**, oder **MelonLoader 0.7.3**. BepInEx 5 und Mono werden nicht unterstützt.
-- Pro Spielordner nur einen Loader verwenden. Die Pakete enthalten weder das Spiel noch den Loader.
+- Separat installiertes **BepInEx 6 Unity IL2CPP x64**, getestet mit **6.0.0-be.788+5b766a3**. BepInEx 5 und Mono werden nicht unterstützt.
+- Pro Spielordner nur einen Loader verwenden. Das Paket enthält weder das Spiel noch den Loader.
 
 1. Spielstände sichern und alle Spielinstanzen schließen. Verschiedene Spielkopien können dieselben Spielstände und Einstellungen verwenden.
-2. Das zu deinem Loader passende Mod-ZIP entpacken.
-3. Bei BepInEx den enthaltenen **BepInEx**-Ordner mit dem Spielordner zusammenführen. Bei MelonLoader den enthaltenen **Mods**-Ordner mit dem Spielordner zusammenführen.
+2. Das Mod-ZIP entpacken.
+3. Den enthaltenen **BepInEx**-Ordner mit dem Spielordner zusammenführen.
 4. Die mitgelieferte Ordnerstruktur beibehalten: Mod-DLL und Grafikordner gehören zusammen. Bei einem Update die bisherigen Hotbar-Dateien vorher außerhalb des Mod-Ordners sichern.
 5. Das Spiel starten, zunächst in einer Testkampagne prüfen und die gewünschten Tasten in den Spieloptionen belegen.
 
@@ -39,7 +36,14 @@ Wähle deine Tasten selbst in den Spieloptionen. Es gibt kein vorgeschriebenes T
 
 ## Prüfstand und Grenzen
 
-1.0.2 passt die Hotbar an das Spielupdate DS_B.0.4.29 an. Spielstandformat, Tastenbelegungen, Layout und Grafik sind gegenüber 1.0.0 unverändert. Neu in 1.0.2:
+1.0.3 erscheint zusammen mit Delvers Core 0.5.1. Spielbuild, Spielstandformat, Tastenbelegungen, Layout und Grafik sind gegenüber 1.0.2 unverändert. Neu in 1.0.3:
+- Eine Leseschnittstelle für andere Mods: Sie können die Gegenstände auf den beiden zusätzlichen Itemplätzen einer Einheit lesen, ohne die Hotbar als Verweis einzubinden. Typ `DungeonSettlers10Slots.ExtendedHotbarApi`, Methode `ExtraItemKeys(string unitGuid)`.
+- Alle Patches binden die Argumente des Spiels über ihren Namen. Ein künftiges Spielupdate mit geänderten Parametern fällt so beim Patchen auf.
+- Nur noch die BepInEx-Ausgabe.
+
+Der 1.0.3-Build lief ohne Warnungen und Fehler, die 36 Offline-Prüfungen bestanden. Die Spielanbindung, also Fingerabdruck, Patchziele und Speicherweg, ist gegenüber 1.0.2 unverändert. Im Spiel geprüft mit BepInEx auf Steam-Build 25846389, zusammen mit Delvers Core 0.5.1.
+
+Die Änderungen von 1.0.2:
 - Unterstützt Steam-Build 25846389 (DS_B.0.4.29).
 - Die Tastennamen auf der Hotbar folgen dem Tastaturlayout, das in den Spieloptionen eingestellt ist (QWERTY, QWERTZ, AZERTY oder JIS), wie bei den Plätzen des Spiels.
 - Die DLLs enthalten keinen lokalen Build-Pfad mehr.

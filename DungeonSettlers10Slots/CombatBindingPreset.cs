@@ -119,15 +119,15 @@ internal static class CombatBindingPreset
 [HarmonyPatch(typeof(KeySetting), nameof(KeySetting.SyncShiftSelectBindingIfNeeded))]
 internal static class AvoidShiftSelectionCollision
 {
-    static void Prefix(KeySetting __instance, KeyInputType __0, int __1, ref KeyCode __2)
+    static void Prefix(KeySetting __instance, KeyInputType inputType, int slotIndex, ref KeyCode keyCode)
     {
         // BindKey has already stored the primary binding before calling this.
         // Native sync ignores its modifier and would recreate Shift+digit even
         // for a primary that is itself Shift+digit. Preserve normal sync when
         // the user changes the primary back to an unmodified key.
-        if (__1 == 0 && CombatBindingPreset.IsUnit(__0)
-            && __instance.TryGetBinding(__0, 0, out var primary) && primary.ModifierKey != KeyCode.None)
-            __2 = KeyCode.None;
+        if (slotIndex == 0 && CombatBindingPreset.IsUnit(inputType)
+            && __instance.TryGetBinding(inputType, 0, out var primary) && primary.ModifierKey != KeyCode.None)
+            keyCode = KeyCode.None;
     }
 }
 
@@ -143,10 +143,10 @@ internal static class ShowCombatBindingModifiers
         return modifier + "+" + key;
     }
 
-    static void Postfix(SubUI_KeySetting __instance, KeyInputType __0, SubUI_KeySettingParts __1)
+    static void Postfix(SubUI_KeySetting __instance, KeyInputType inputType, SubUI_KeySettingParts parts)
     {
-        if (!CombatBindingPreset.IsTarget(__0) || __instance._keySettingReader == null) return;
-        HotbarKeyLabels.Set(__1._firstButtonText, Label(__instance._keySettingReader, __0, 0));
-        HotbarKeyLabels.Set(__1._secondButtonText, Label(__instance._keySettingReader, __0, 1));
+        if (!CombatBindingPreset.IsTarget(inputType) || __instance._keySettingReader == null) return;
+        HotbarKeyLabels.Set(parts._firstButtonText, Label(__instance._keySettingReader, inputType, 0));
+        HotbarKeyLabels.Set(parts._secondButtonText, Label(__instance._keySettingReader, inputType, 1));
     }
 }

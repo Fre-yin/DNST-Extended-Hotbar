@@ -96,10 +96,10 @@ internal static class ItemSlotInput
 [HarmonyPatch(typeof(InputEventFactory), nameof(InputEventFactory.ConvertKeyInputToEventData))]
 internal static class ExtraItemKeyEvent
 {
-    static void Prefix(ref KeyInputType __0, out int __state)
+    static void Prefix(ref KeyInputType keyInput, out int __state)
     {
-        __state = ItemSlotInput.IsExtra(__0) ? (int)__0 - 12100 : 0;
-        if (__state != 0) __0 = KeyInputType.UseItemQuickSlot_1;
+        __state = ItemSlotInput.IsExtra(keyInput) ? (int)keyInput - 12100 : 0;
+        if (__state != 0) keyInput = KeyInputType.UseItemQuickSlot_1;
     }
     static void Postfix(int __state, ref IEventData __result)
     {
@@ -114,15 +114,15 @@ internal static class ExtraItemUIEvent
 {
     // DS_B.0.4.23 adds a modifier argument. Remap only the action/slot;
     // the original method receives the player's modifier unchanged.
-    static bool Prefix(ref UIInput __0, out int __state, ref IEventData __result)
+    static bool Prefix(ref UIInput uiInput, out int __state, ref IEventData __result)
     {
         __state = 0;
         foreach (var action in ItemSlotInput.Actions)
         {
-            if (__0.UIInputType != action.Extra) continue;
-            if (!ItemSlotContext.IsExtra(__0.ParamIndex1)) { __result = null; return false; }
-            __state = __0.ParamIndex1;
-            __0.UIInputType = action.Native;
+            if (uiInput.UIInputType != action.Extra) continue;
+            if (!ItemSlotContext.IsExtra(uiInput.ParamIndex1)) { __result = null; return false; }
+            __state = uiInput.ParamIndex1;
+            uiInput.UIInputType = action.Native;
             return true;
         }
         return true;
@@ -139,7 +139,7 @@ internal static class ExtraItemDispatch
         foreach (var type in new[] { typeof(SetItemQuickSlotRequested), typeof(UnsetItemQuickSlotRequested), typeof(ShowInteractionRequested_ItemQuickSlot) })
             yield return AccessTools.Method(typeof(InputEventHandler), nameof(InputEventHandler.OnEvent), new[] { type });
     }
-    static void Prefix(Il2CppSystem.Object __0, out ItemSlotContext __state) => __state = new ItemSlotContext(ItemSlotInput.Take(__0));
+    static void Prefix(Il2CppSystem.Object msg, out ItemSlotContext __state) => __state = new ItemSlotContext(ItemSlotInput.Take(msg));
     static void Finalizer(ItemSlotContext __state) => __state?.Dispose();
 }
 
@@ -169,8 +169,8 @@ internal static class ExtraItemInputGate
 [HarmonyPatch(typeof(InputObserverMapper), nameof(InputObserverMapper.Map), new[] { typeof(KeyInputType) })]
 internal static class ExtraItemObserver
 {
-    static void Prefix(ref KeyInputType __0)
+    static void Prefix(ref KeyInputType keyInput)
     {
-        if (ItemSlotInput.IsExtra(__0)) __0 = KeyInputType.UseItemQuickSlot_1;
+        if (ItemSlotInput.IsExtra(keyInput)) keyInput = KeyInputType.UseItemQuickSlot_1;
     }
 }

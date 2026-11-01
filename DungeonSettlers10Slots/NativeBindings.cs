@@ -82,15 +82,15 @@ internal static class ExpandOptions
 [HarmonyPatch(typeof(InputEventFactory), nameof(InputEventFactory.ConvertKeyInputToEventData))]
 internal static class ExtraSkillEvents
 {
-    static void Prefix(ref KeyInputType __0, out int __state)
+    static void Prefix(ref KeyInputType keyInput, out int __state)
     {
         __state = 0;
-        if (!ExtraBindings.IsExtra(__0)) return;
+        if (!ExtraBindings.IsExtra(keyInput)) return;
         // Use events count basic attack as 0 and active skills as 1..10.
         // Storage/drag events instead address active skills as 0..9.
-        __state = DungeonSettlers10SlotsMod.FirstExtra + 1 + (int)__0 - ExtraBindings.FirstId;
+        __state = DungeonSettlers10SlotsMod.FirstExtra + 1 + (int)keyInput - ExtraBindings.FirstId;
         // Preserve the native map/popup/key-lock checks and event construction.
-        __0 = KeyInputType.UseSkill_4;
+        keyInput = KeyInputType.UseSkill_4;
     }
 
     static void Postfix(int __state, ref IEventData __result)
@@ -121,8 +121,8 @@ internal static class ExtraSkillInputGate
 [HarmonyPatch(typeof(InputObserverMapper), nameof(InputObserverMapper.Map), new[] { typeof(KeyInputType) })]
 internal static class ExtraSkillObserver
 {
-    static void Prefix(ref KeyInputType __0)
+    static void Prefix(ref KeyInputType keyInput)
     {
-        if (ExtraBindings.IsExtra(__0)) __0 = KeyInputType.UseSkill_4;
+        if (ExtraBindings.IsExtra(keyInput)) keyInput = KeyInputType.UseSkill_4;
     }
 }

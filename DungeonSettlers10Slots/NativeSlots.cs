@@ -45,7 +45,7 @@ internal static class ContainerSlotMutation
 
     // IL2CPP inlines QuickSlotData methods into this container. Patching only the
     // small data methods cannot cover the native event-handler -> container path.
-    static void Prefix(UnitQuickSlotContainer __instance, Il2CppSystem.Guid __0) => SlotStorage.Ensure(__instance, __0);
+    static void Prefix(UnitQuickSlotContainer __instance, Il2CppSystem.Guid guid) => SlotStorage.Ensure(__instance, guid);
 }
 
 [HarmonyPatch]
@@ -53,25 +53,25 @@ internal static class ContainerSlotCreated
 {
     static IEnumerable<MethodBase> TargetMethods() => new[] { "OnSpawned", "Reset" }
         .Select(name => AccessTools.Method(typeof(UnitQuickSlotContainer), name));
-    static void Postfix(UnitQuickSlotContainer __instance, Il2CppSystem.Guid __0) => SlotStorage.Ensure(__instance, __0);
+    static void Postfix(UnitQuickSlotContainer __instance, Il2CppSystem.Guid guid) => SlotStorage.Ensure(__instance, guid);
 }
 
 [HarmonyPatch(typeof(UnitQuickSlotContainer), nameof(UnitQuickSlotContainer.Deserialize))]
 internal static class ContainerSlotsLoaded
 {
-    static void Postfix(UnitQuickSlotContainer __instance, Il2CppSystem.Collections.Generic.Dictionary<Il2CppSystem.Guid, QuickSlotSaveData> __0)
+    static void Postfix(UnitQuickSlotContainer __instance, Il2CppSystem.Collections.Generic.Dictionary<Il2CppSystem.Guid, QuickSlotSaveData> data)
     {
         // Native Deserialize constructs four slots and copies min(saved, 4),
         // inlining QuickSlotData.Deserialize. Restore the complete native record
         // after it has created the GUID entries; merely resizing would lose 5+.
-        if (__0 == null) { ItemSlotStorage.Loaded(__instance, null); return; }
-        var entries = __0.GetEnumerator();
+        if (data == null) { ItemSlotStorage.Loaded(__instance, null); return; }
+        var entries = data.GetEnumerator();
         while (entries.MoveNext())
         {
             var entry = entries.Current;
-            if (__instance._unitQuickSlot.TryGetValue(entry.Key, out var data)) data.Deserialize(entry.Value);
+            if (__instance._unitQuickSlot.TryGetValue(entry.Key, out var slots)) slots.Deserialize(entry.Value);
         }
-        ItemSlotStorage.Loaded(__instance, __0);
+        ItemSlotStorage.Loaded(__instance, data);
     }
 }
 
@@ -106,12 +106,12 @@ internal static class MutateSlots
 [HarmonyPatch(typeof(QuickSlotData), nameof(QuickSlotData.Deserialize))]
 internal static class LoadSlots
 {
-    static bool Prefix(QuickSlotData __instance, QuickSlotSaveData __0)
+    static bool Prefix(QuickSlotData __instance, QuickSlotSaveData data)
     {
-        var saved = __0.QuickSlots;
+        var saved = data.QuickSlots;
         __instance._quickSlots = new Il2CppStringArray(Math.Max(DungeonSettlers10SlotsMod.Capacity, saved?.Length ?? 0));
         for (var i = 0; i < __instance._quickSlots.Length; i++) __instance._quickSlots[i] = saved != null && i < saved.Length ? saved[i] : "";
-        __instance._itemQuickSlotKey = __0.ItemQuickSlotKey;
+        __instance._itemQuickSlotKey = data.ItemQuickSlotKey;
         return false;
     }
 }
@@ -138,7 +138,7 @@ internal static class ResetSlots
 [HarmonyPatch(typeof(QuickSlotUI), nameof(QuickSlotUI.Init))]
 internal static class ExpandHotbar
 {
-    static void Prefix(QuickSlotUI __instance, Il2CppSystem.Collections.Generic.Dictionary<int, string> __1)
+    static void Prefix(QuickSlotUI __instance, Il2CppSystem.Collections.Generic.Dictionary<int, string> skillKeys)
     {
         var slots = __instance._skillSlots;
         var original = slots.Count;
@@ -155,7 +155,7 @@ internal static class ExpandHotbar
         }
         // Init binds the original callbacks (selection, context menu and auto-use) for every slot.
         for (var i = DungeonSettlers10SlotsMod.FirstExtra; i < DungeonSettlers10SlotsMod.Capacity; i++)
-            if (!__1.ContainsKey(i)) __1[i] = "";
+            if (!skillKeys.ContainsKey(i)) skillKeys[i] = "";
         if (original != slots.Count)
             DungeonSettlers10SlotsMod.Log.Msg($"Native hotbar expanded: {original} -> {slots.Count}; parent={template.transform.parent.name}");
     }
@@ -183,7 +183,7 @@ internal static class RefreshExtraSkills
     static IEnumerable<MethodBase> TargetMethods() => new[] { "InitSkillUI", "RefreshSkillUI" }
         .Select(name => AccessTools.Method(typeof(QuickSlotUI), name));
 
-    static void Prefix(ref Il2CppStringArray __1) => __1 = DisplaySlots(__1);
+    static void Prefix(ref Il2CppStringArray quickSlots) => quickSlots = DisplaySlots(quickSlots);
 
     internal static Il2CppStringArray DisplaySlots(Il2CppStringArray source)
     {
@@ -196,7 +196,7 @@ internal static class RefreshExtraSkills
         return expanded;
     }
 
-    static void Postfix(QuickSlotUI __instance, IEntity __0, Il2CppStringArray __1, IInMapDataSupplier __2)
+    static void Postfix(QuickSlotUI __instance, IEntity user, Il2CppStringArray quickSlots, IInMapDataSupplier inMapData)
     {
         // Verified in native code: InitSkillUI iterates _skillSlots.Count,
         // RefreshSkillUI iterates quickSlots.Length. Both already handle every

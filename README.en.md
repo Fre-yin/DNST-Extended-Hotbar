@@ -4,30 +4,27 @@
 
 Ten active skill slots, a separate basic attack and three item slots for Dungeon Settlers.
 
-**Version 1.0.2 for BepInEx and MelonLoader: the feature-complete 1.0, adapted to the DS_B.0.4.29 game update.**
+**Version 1.0.3 for BepInEx, for the DS_B.0.4.29 game update.**
 
 ## Downloads
 
-Download the standalone mod package matching your installed loader:
-
 | Loader | Mod package |
 | --- | --- |
-| BepInEx | [Extended-Hotbar-BepInEx-1.0.2.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.2/Extended-Hotbar-BepInEx-1.0.2.zip) |
-| MelonLoader | [Extended-Hotbar-1.0.2.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.2/Extended-Hotbar-1.0.2.zip) |
+| BepInEx | [Extended-Hotbar-BepInEx-1.0.3.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.3/Extended-Hotbar-BepInEx-1.0.3.zip) |
 
-These links go directly to the respective mod ZIPs. Automatically generated source-code archives are not installation packages.
+The link goes directly to the mod ZIP. Automatically generated source-code archives are not installation packages.
 
-Only the MelonLoader package includes the optional DS_B.0.4.17 demo save. It is not imported automatically and is not required to use the mod.
+From 1.0.3 on there is only the BepInEx build. For MelonLoader, [Extended-Hotbar-1.0.2.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.2/Extended-Hotbar-1.0.2.zip) remains the last version. It runs on the same game build but is no longer maintained.
 
 ## Requirements and installation
 
 - Windows x64 and Dungeon Settlers **Steam build 25846389 (DS_B.0.4.29)**. For the older game version DS_B.0.4.23, use 1.0.1. On any other game build the Hotbar disables itself with a warning.
-- Separately installed **BepInEx 6 Unity IL2CPP x64**, tested with **6.0.0-be.788+5b766a3**, or **MelonLoader 0.7.3**. BepInEx 5 and Mono are unsupported.
-- Use one loader per game folder. The packages include neither the game nor a loader.
+- Separately installed **BepInEx 6 Unity IL2CPP x64**, tested with **6.0.0-be.788+5b766a3**. BepInEx 5 and Mono are unsupported.
+- Use one loader per game folder. The package includes neither the game nor a loader.
 
 1. Back up saves and close all game instances. Separate game copies may share saves and settings.
-2. Extract the mod ZIP matching your loader.
-3. For BepInEx, merge the included **BepInEx** folder into your game folder. For MelonLoader, merge the included **Mods** folder into your game folder.
+2. Extract the mod ZIP.
+3. Merge the included **BepInEx** folder into your game folder.
 4. Keep the supplied folder structure: the mod DLL and artwork folder belong together. Before updating, back up the previous Hotbar files outside the mod folder.
 5. Start the game, check the mod in a test campaign first, and assign your preferred keys in the game options.
 
@@ -39,7 +36,14 @@ Choose your own bindings in the game options. There is no required key profile. 
 
 ## Validation and limitations
 
-1.0.2 adapts the Hotbar to the DS_B.0.4.29 game update. The save format, key bindings, layout and artwork are unchanged from 1.0.0. New in 1.0.2:
+1.0.3 is released together with Delvers Core 0.5.1. The game build, save format, key bindings, layout and artwork are unchanged from 1.0.2. New in 1.0.3:
+- A read-only interface for other mods: they can read the items on the two additional item slots of a unit without referencing the Hotbar. Type `DungeonSettlers10Slots.ExtendedHotbarApi`, method `ExtraItemKeys(string unitGuid)`.
+- All patches bind the game's arguments by name. A future game update with changed parameters is caught while patching.
+- Only the BepInEx build is provided.
+
+The 1.0.3 build completed without warnings or errors, and the 36 offline checks passed. The connection to the game, meaning the fingerprint, patch targets and save path, is unchanged from 1.0.2. Tested in game with BepInEx on Steam build 25846389, together with Delvers Core 0.5.1.
+
+The changes in 1.0.2:
 - Supports Steam build 25846389 (DS_B.0.4.29).
 - Key names on the Hotbar follow the keyboard layout chosen in the game options (QWERTY, QWERTZ, AZERTY or JIS), like the game's own slots.
 - The DLLs no longer contain a local build path.

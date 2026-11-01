@@ -102,11 +102,11 @@ internal static class HotbarKeyLabels
 [HarmonyPatch(typeof(SkillSlotUI), nameof(SkillSlotUI.InitOnInteract))]
 internal static class CompactInitialSkillKey
 {
-    static void Prefix(ref string __1)
+    static void Prefix(ref string inputKey)
     {
-        if (Enum.TryParse<KeyCode>(__1, out var key) && key.ToString() == __1) __1 = HotbarKeyLabels.Display(key);
+        if (Enum.TryParse<KeyCode>(inputKey, out var key) && key.ToString() == inputKey) inputKey = HotbarKeyLabels.Display(key);
     }
-    static void Postfix(SkillSlotUI __instance, string __1) => HotbarKeyLabels.Set(__instance._txtInputKey, __1 ?? "");
+    static void Postfix(SkillSlotUI __instance, string inputKey) => HotbarKeyLabels.Set(__instance._txtInputKey, inputKey ?? "");
 }
 
 [HarmonyPatch(typeof(QuickSlotUIPresenter), nameof(QuickSlotUIPresenter.OnInitializeView))]

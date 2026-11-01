@@ -10,9 +10,9 @@ namespace DungeonSettlers10Slots;
 [HarmonyPatch(typeof(SaveLoadHelper), nameof(SaveLoadHelper.DeserializeCampaignSaveDataSafely))]
 internal static class LoadItemExtension
 {
-    static void Postfix(string __0, CampaignSaveData __result)
+    static void Postfix(string json, CampaignSaveData __result)
     {
-        var state = ItemSlotSaveCodec.Decode(__0);
+        var state = ItemSlotSaveCodec.Decode(json);
         ItemSlotStorage.Remember(__result.PlayerUnitsSaveData?.QuickSlots, state);
         if (state.OpaqueExtension != null)
             DungeonSettlers10SlotsMod.Log.Warning("Unbekannte Itemslot-Zusatzdaten: unverändert erhalten; Zusatzslots in diesem Spielstand gesperrt.");
@@ -34,16 +34,16 @@ internal static class SaveItemExtension
     }
     [ThreadStatic] internal static WriteContext Current;
 
-    static bool Prefix(CampaignSaveData __0, out WriteContext __state, ref bool __result)
+    static bool Prefix(CampaignSaveData saveData, out WriteContext __state, ref bool __result)
     {
         __state = Current = new WriteContext(Current);
         try
         {
-            if (!ItemSlotStorage.TrySnapshot(__0.PlayerUnitsSaveData?.QuickSlots, out var state))
+            if (!ItemSlotStorage.TrySnapshot(saveData.PlayerUnitsSaveData?.QuickSlots, out var state))
                 throw new InvalidOperationException("Zuordnung der Itemslot-Zusatzdaten fehlt.");
             if (state.SaveBlockReason != null) throw new InvalidOperationException(state.SaveBlockReason);
             Current.State = state;
-            Current.Path = SaveLoadHelper.GetCampaignSavePath(__0.CampaignSaveHeader.SaveName);
+            Current.Path = SaveLoadHelper.GetCampaignSavePath(saveData.CampaignSaveHeader.SaveName);
             if (string.IsNullOrEmpty(Current.Path)) throw new InvalidOperationException("Kampagnenpfad fehlt.");
             return true;
         }
@@ -84,16 +84,16 @@ internal static class SaveItemExtension
     [HarmonyPatch(typeof(SaveLoadHelper), nameof(SaveLoadHelper.WriteJsonFileSafely))]
     internal static class WriteItemExtension
     {
-        static bool Prefix(string __0, ref string __1)
+        static bool Prefix(string path, ref string contents)
         {
             var context = SaveItemExtension.Current;
             if (context == null) return true;
             if (context.Failed) return false; // Also suppress the subsequent save-header write.
-            if (!SaveItemExtension.SamePath(__0, context.Path)) return true;
+            if (!SaveItemExtension.SamePath(path, context.Path)) return true;
             if (context.CampaignPrepared) return true;
             try
             {
-                __1 = ItemSlotSaveCodec.Encode(__1, context.State?.Copy());
+                contents = ItemSlotSaveCodec.Encode(contents, context.State?.Copy());
                 context.CampaignPrepared = true;
                 return true;
             }
@@ -107,10 +107,10 @@ internal static class SaveItemExtension
         }
     }
 
-    static void Finalizer(Exception __exception, string __0)
+    static void Finalizer(Exception __exception, string path)
     {
         var context = SaveItemExtension.Current;
-        if (__exception != null && context != null && SaveItemExtension.SamePath(__0, context.Path))
+        if (__exception != null && context != null && SaveItemExtension.SamePath(path, context.Path))
             context.Failed = true;
     }
 }

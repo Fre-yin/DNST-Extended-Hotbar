@@ -51,9 +51,9 @@ New packages always include the optional demo save. Explicitly place it at `Dung
 
 The exclusions in `.gitignore` apply to Git, not manual browser uploads. Do not upload generated build directories, locally added artwork or save files alongside the source through the GitHub website.
 
-The source is at version **1.0.2** and checks the game-code and metadata fingerprints of the supported game build 25846389. Do not simply change that check to enable an unknown game update: interfaces and behavior must be verified again first.
+The source is at version **1.0.3** and checks the game-code and metadata fingerprints of the supported game build 25846389. Do not simply change that check to enable an unknown game update: interfaces and behavior must be verified again first.
 
-## BepInEx 1.0.2
+## BepInEx 1.0.3
 
 The BepInEx edition is a standalone mod package. Its build requires its own initialized BepInEx 6 Unity IL2CPP x64 game copy (tested: 6.0.0-be.788+5b766a3), not MelonLoader references.
 

@@ -1,9 +1,10 @@
-# Extended Hotbar: BepInEx 1.0.2
+# Extended Hotbar: BepInEx 1.0.3
 
 Zehn aktive Skill-Slots, separater Basisangriff und drei Item-Slots für
-Dungeon Settlers. Eigener BepInEx-Einstieg, gemeinsame Spiellogik mit der
-MelonLoader-Version 1.0.2. Version 1.0 kennzeichnet den funktionsvollständigen,
-stabilisierten Umfang; die unten genannten Testgrenzen bleiben bestehen.
+Dungeon Settlers. Ab 1.0.3 gibt es nur noch diese BepInEx-Ausgabe; für
+MelonLoader bleibt 1.0.2 die letzte Fassung. Version 1.0 kennzeichnet den
+funktionsvollständigen, stabilisierten Umfang; die unten genannten Testgrenzen
+bleiben bestehen.
 
 ## Voraussetzungen
 
@@ -70,6 +71,14 @@ und Frieren 0.4.1 geladen; beide erkennen die Hotbar 1.0.2 als kompatibel.
 Aktuelle Details: `../DungeonSettlers10Slots/PATCH-25846389.md` im Quellbaum.
 `VALIDATION.md` enthält historische Tests auf 0.4.19.
 
+1.0.3 erscheint zusammen mit Delvers Core 0.5.1, auf demselben
+Spielbuild. Neu ist eine Leseschnittstelle für andere Mods
+(`DungeonSettlers10Slots.ExtendedHotbarApi.ExtraItemKeys`), und alle Patches
+binden die Argumente des Spiels über ihren Namen. Spielstandformat,
+Tastenbelegungen und Layout bleiben unverändert. Der Build lief ohne Warnungen
+und Fehler, 36 Offline-Prüfungen bestanden. Im Spiel geprüft mit BepInEx auf
+Steam-Build 25846389, zusammen mit Delvers Core 0.5.1.
+
 1.0.2 passt die Mod an das Spielupdate DS_B.0.4.29 an. Die Tastennamen folgen dem
 Tastaturlayout aus den Spieloptionen. Außerdem enthält die DLL keinen lokalen
 Build-Pfad mehr, und Autoren- und Lizenzangaben sind vereinheitlicht.
@@ -125,6 +134,12 @@ bindings, key names per keyboard layout, localization, frame lifetime, loader ca
 and None/Shift/Ctrl/Alt context-menu routing; a loaded campaign passed the key-name check.
 Under both loaders, campaigns were loaded alongside Delvers Core 0.4.1 and Frieren 0.4.1;
 both recognize Hotbar 1.0.2 as compatible.
+1.0.3 is released together with Delvers Core 0.5.1 on the same game build. It adds a
+read-only interface for other mods (`DungeonSettlers10Slots.ExtendedHotbarApi.ExtraItemKeys`)
+and binds all patch arguments by name. From 1.0.3 on only the BepInEx build is
+provided; MelonLoader users stay on 1.0.2. The build completed without warnings
+or errors and 36 offline checks passed. Tested in game with BepInEx on Steam
+build 25846389, together with Delvers Core 0.5.1.
 1.0.2 adapts the mod to the DS_B.0.4.29 game update: key names follow the keyboard
 layout chosen in the game options, the DLL no longer contains a local build path,
 and author and license notes are unified.

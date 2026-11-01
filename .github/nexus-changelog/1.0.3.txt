@@ -1,0 +1,4 @@
+Released together with Delvers Core 0.5.1.
+Only the BepInEx download from this version on. MelonLoader stays on 1.0.2.
+New read-only interface for other mods, see the README.
+Patches bind the game's arguments by name. Behavior is unchanged.

@@ -2,6 +2,13 @@
 
 Alle wesentlichen Änderungen an Extended Hotbar werden hier pro veröffentlichter Mod-Version zusammengefasst. MelonLoader- und BepInEx-Ausgaben verwenden dieselbe Versionsnummer und gemeinsame Spiellogik.
 
+## 1.0.3: 01.11.2026
+
+- Erscheint zusammen mit Delvers Core 0.5.1.
+- Nur noch BepInEx, MelonLoader bleibt bei 1.0.2.
+- Neue Leseschnittstelle für andere Mods, siehe README.
+- Patches binden die Argumente des Spiels über ihren Namen. Am Verhalten ändert sich nichts.
+
 ## 1.0.2: 10.10.2026
 
 Anpassung an das Spielupdate DS_B.0.4.29 (Steam-Build 25846389), zusammen mit den bisher unveröffentlichten Wartungsänderungen vom 29.09.2026. Unverändert bleiben Spielstandformat, Item-Erweiterung (Version 1), Binding-IDs, Tastenbelegungen, Layout, Rahmengrafik und der DLL-Name `DungeonSettlers10Slots.dll`.
@@ -27,7 +34,7 @@ Anpassung an das Spielupdate DS_B.0.4.29 (Steam-Build 25846389), zusammen mit de
 - BepInEx: Kampagne geladen. Die UI-Prüfung der Tastennamen bestand auf allen sechs zusätzlichen Plätzen, und die Hotbar liegt mittig zwischen Figurenfeld und Steuerknöpfen.
 - Beide Loader: Kampagnen gemeinsam mit Dungeon Settlers Delvers: Core 0.4.1 und Frieren 0.4.1 geladen. Core erkennt die Ladepatches der Hotbar 1.0.2 als kompatibel, Frieren meldet die Hotbar als kompatibel.
 
-## 1.0.1 — 26.09.2026
+## 1.0.1: 26.09.2026
 
 Wartungsausgabe nach einem Code-Review. Kein neuer Funktionsumfang. Unverändert bleiben:
 - Spielstandformat, Item-Erweiterung (Version 1), Binding-IDs und Tastenbelegungen,
@@ -42,7 +49,7 @@ Wartungsausgabe nach einem Code-Review. Kein neuer Funktionsumfang. Unverändert
   - Der Abgleich der Kampagnendatei mit dem nativen Schreibaufruf vergleicht normalisierte Pfade, erkennt dieselbe Datei also auch in anderer Schreibweise.
   - Meldet das Spiel ein erfolgreiches Speichern, ohne dass die Itemslot-Zusatzdaten vorbereitet wurden, erscheint jetzt ein Fehlereintrag im Log. Das Speichern gilt dann weiterhin als nicht bestätigt.
 - Zusatz-Itemeingabe: Läuft die interne Warteschlange über, werden nur nie zugestellte alte Einträge verworfen. Das Log meldet das einmalig; toter Code wurde entfernt.
-- UI-Prüflauf `--ds-run-ui-audits`: Die Rahmenprüfung erwartete 8 statt der tatsächlichen 4 Einheiten Abstand zum Itemslot. Der Fehlschlag ließ nur in diesem Prüfmodus das Rahmenlayout aus, sodass die Itemslots über den Skills 5–7 lagen. Normale Starts waren nicht betroffen.
+- UI-Prüflauf `--ds-run-ui-audits`: Die Rahmenprüfung erwartete 8 statt der tatsächlichen 4 Einheiten Abstand zum Itemslot. Der Fehlschlag ließ nur in diesem Prüfmodus das Rahmenlayout aus, sodass die Itemslots über den Skills 5 bis 7 lagen. Normale Starts waren nicht betroffen.
 - Kampf-Zahlenpreset-Prüfung: Die Entwickleraktionen werden über ihre Namen statt über feste Zahlen gefiltert. Das Verhalten bleibt gleich.
 - MelonLoader und BepInEx tragen einheitlich Version 1.0.1. Die Versionsangabe der DLLs enthält keinen Git-Commit-Zusatz mehr. Dadurch bricht das BepInEx-Paketskript in einem Git-Klon nicht mehr bei der Versionsprüfung ab.
 
@@ -53,7 +60,7 @@ Wartungsausgabe nach einem Code-Review. Kein neuer Funktionsumfang. Unverändert
 - MelonLoader 0.7.3: Start gemeinsam mit Dungeon Settlers Delvers: Core 0.2.0 und Frieren 0.2.0; Frieren meldet die Hotbar 1.0.1 als kompatibel.
 - Nicht im Spiel ausgelöst: der BepInEx-Pfad für unbekannte Spielbuilds, weil dafür abweichende Spieldateien nötig wären.
 
-## 1.0.0 — 13.09.2026
+## 1.0.0: 13.09.2026
 
 Erste funktionsvollständige Ausgabe.
 
@@ -79,7 +86,7 @@ Erste funktionsvollständige Ausgabe.
 
 Ausführliche Belege und verbleibende Grenzen stehen in [PATCH-25284551.md](PATCH-25284551.md).
 
-## 0.3.9 — 12.09.2026
+## 0.3.9: 12.09.2026
 
 - Anpassung und native Prüfung für DS_B.0.4.23 / Steam-Build 25269660.
 - Aktualisierte native Eingabesignatur mit erhaltenen Modifiern.

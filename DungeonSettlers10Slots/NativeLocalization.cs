@@ -63,14 +63,14 @@ internal static class RegisterExtraBindingLanguage
 [HarmonyPatch(typeof(SubUI_KeySetting), nameof(SubUI_KeySetting.SetRowData))]
 internal static class RefreshExtraBindingFonts
 {
-    internal static void Postfix(KeyInputType __0, SubUI_KeySettingParts __1)
+    internal static void Postfix(KeyInputType inputType, SubUI_KeySettingParts parts)
     {
-        if (!ExtraBindings.IsExtra(__0) && !ItemSlotInput.IsExtra(__0)) return;
+        if (!ExtraBindings.IsExtra(inputType) && !ItemSlotInput.IsExtra(inputType)) return;
         // GameOptionView.RefreshLanguage scans active children only. Binding
         // rows may be hidden in another tab; SetTextKey updates text, not fonts.
-        Refresh(__1._titleText);
-        Refresh(__1._firstButtonText);
-        Refresh(__1._secondButtonText);
+        Refresh(parts._titleText);
+        Refresh(parts._firstButtonText);
+        Refresh(parts._secondButtonText);
     }
 
     private static void Refresh(DASText text)

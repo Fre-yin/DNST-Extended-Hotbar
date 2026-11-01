@@ -87,9 +87,10 @@ internal static class NativePersistenceChecks
     }
 
     static HarmonyMethod Method(string name) => new(AccessTools.Method(typeof(NativePersistenceChecks), name));
-    static bool RedirectPath(string __0, ref string __result)
+    // The parameter shares the game's name with the field above; compare explicitly.
+    static bool RedirectPath(string saveName, ref string __result)
     {
-        if (__0 != saveName) return true;
+        if (saveName != NativePersistenceChecks.saveName) return true;
         __result = targetPath; return false;
     }
     static bool SkipSharedHeaderCache(bool __runOriginal, ref bool __result)
@@ -97,9 +98,9 @@ internal static class NativePersistenceChecks
         if (__runOriginal) { headerCalls++; __result = true; }
         return false;
     }
-    static void InjectInvalidJson(string __0, ref string __1)
+    static void InjectInvalidJson(string path, ref string contents)
     {
-        if (corruptWrite && __0 == targetPath) __1 = "{invalid-native-json";
+        if (corruptWrite && path == targetPath) contents = "{invalid-native-json";
     }
     static void Require(bool value, string name)
     {

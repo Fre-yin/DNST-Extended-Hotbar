@@ -102,29 +102,29 @@ internal static class ExtraInteractions
 [HarmonyPatch(typeof(InteractionFactory), nameof(InteractionFactory.CreateUnsetQuickslot))]
 internal static class ExtraRemoveInteraction
 {
-    static void Prefix(ref int __0, out int __state) => ExtraInteractions.UseNativeLabel(ref __0, out __state);
+    static void Prefix(ref int index, out int __state) => ExtraInteractions.UseNativeLabel(ref index, out __state);
     static void Postfix(int __state, ref Interaction __result) => ExtraInteractions.SetAction(__result, __state, ExtraInteractions.Remove);
 }
 
 [HarmonyPatch(typeof(InteractionFactory), nameof(InteractionFactory.CreateAutoSkillSet))]
 internal static class ExtraAutoInteraction
 {
-    static void Prefix(ref int __0, out int __state) => ExtraInteractions.UseNativeLabel(ref __0, out __state);
+    static void Prefix(ref int index, out int __state) => ExtraInteractions.UseNativeLabel(ref index, out __state);
     static void Postfix(int __state, ref Interaction __result) => ExtraInteractions.SetAction(__result, __state, ExtraInteractions.ToggleAuto);
 }
 
 [HarmonyPatch(typeof(InputEventFactory), nameof(InputEventFactory.ConvertUIEventToEventData), new[] { typeof(UIInput), typeof(ModifierKey) })]
 internal static class ExtraInteractionEvents
 {
-    static bool Prefix(InputEventFactory __instance, UIInput __0, ref IEventData __result)
+    static bool Prefix(InputEventFactory __instance, UIInput uiInput, ref IEventData __result)
     {
-        var type = __0.UIInputType;
+        var type = uiInput.UIInputType;
         if (type != ExtraInteractions.Remove && type != ExtraInteractions.ToggleAuto) return true;
         __result = null;
-        if (!ExtraInteractions.IsExtra(__0.ParamIndex1)) return false;
+        if (!ExtraInteractions.IsExtra(uiInput.ParamIndex1)) return false;
         __result = type == ExtraInteractions.Remove
-            ? new UnsetQuickSlotRequested(__instance._currentMap, __0.ParamGuid1, __0.ParamIndex1).Cast<IEventData>()
-            : new ToggleAutoSkillRequested(__instance._currentMap, __0.ParamGuid1, __0.ParamIndex1).Cast<IEventData>();
+            ? new UnsetQuickSlotRequested(__instance._currentMap, uiInput.ParamGuid1, uiInput.ParamIndex1).Cast<IEventData>()
+            : new ToggleAutoSkillRequested(__instance._currentMap, uiInput.ParamGuid1, uiInput.ParamIndex1).Cast<IEventData>();
         return false;
     }
 }

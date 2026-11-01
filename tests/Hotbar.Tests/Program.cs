@@ -66,6 +66,49 @@ Test("FIFO stays bounded and retains the newest 64 through slot reuse", () =>
     cache.Clear(); Check(!cache.TryGetValue(1000, out _));
     cache.Put(1, "after-clear"); Check(cache.TryGetValue(1, out var value) && value == "after-clear");
 });
+Test("extra item lookup returns both keys and normalizes the GUID text", () =>
+{
+    var state = new ItemSlotState(); state.Units.Add(id, new[] { "ITEM_Bandage", "" });
+    var keys = ItemSlotLookup.ExtraKeys(new[] { state }, "{" + id.ToUpperInvariant() + "}");
+    Check(keys.Length == 2 && keys[0] == "ITEM_Bandage" && keys[1] == "");
+    keys[0] = "changed"; Check(state.Units[id][0] == "ITEM_Bandage");
+});
+Test("extra item lookup is empty for unknown, invalid or missing input", () =>
+{
+    var state = new ItemSlotState(); state.Units.Add(id, new[] { "a", "b" });
+    foreach (var keys in new[]
+    {
+        ItemSlotLookup.ExtraKeys(new[] { state }, "00000000-0000-0000-0000-000000000001"),
+        ItemSlotLookup.ExtraKeys(new[] { state }, "not-a-guid"),
+        ItemSlotLookup.ExtraKeys(new[] { state }, null),
+        ItemSlotLookup.ExtraKeys(null, id),
+        ItemSlotLookup.ExtraKeys(new ItemSlotState[] { null }, id)
+    })
+        Check(keys.Length == 2 && keys.All(key => key == ""));
+});
+Test("extra item lookup takes the first container that knows the unit", () =>
+{
+    var other = new ItemSlotState();
+    var state = new ItemSlotState(); state.Units.Add(id, new[] { null, "ITEM_Ointment" });
+    var keys = ItemSlotLookup.ExtraKeys(new[] { other, state }, id);
+    Check(keys[0] == "" && keys[1] == "ITEM_Ointment");
+});
+Test("Harmony patches bind game arguments by name, never by position", () =>
+{
+    // __0, __1, … silently bind the wrong value under BepInEx when the game inserts a parameter.
+    var positional = new System.Text.RegularExpressions.Regex(@"\b__[0-9]+\b");
+    Check(positional.IsMatch("static void Prefix(int __1)") && !positional.IsMatch("static void Prefix(int __instance, int slotIndex)"));
+    var source = AppContext.BaseDirectory;
+    while (source != null && !Directory.Exists(Path.Combine(source, "DungeonSettlers10Slots"))) source = Path.GetDirectoryName(source);
+    Check(source != null);
+    var files = Directory.GetFiles(Path.Combine(source, "DungeonSettlers10Slots"), "*.cs")
+        .Concat(Directory.GetFiles(Path.Combine(source, "DungeonSettlersHotbar.BepInEx"), "*.cs")).ToArray();
+    Check(files.Length > 20);
+    var found = files.SelectMany(file => File.ReadLines(file).Select((line, i) => (file, line, i)))
+        .Where(entry => positional.IsMatch(entry.line))
+        .Select(entry => Path.GetFileName(entry.file) + ":" + (entry.i + 1)).ToArray();
+    if (found.Length > 0) throw new Exception("positional Harmony arguments: " + string.Join(", ", found));
+});
 if (args.Length == 1)
     Test("real sandbox autosave read-only roundtrip", () =>
     {

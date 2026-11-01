@@ -81,6 +81,9 @@ internal static class ItemSlotStorage
         }
     }
 
+    // Managed snapshot for read-only lookups; touches no native object.
+    internal static ItemSlotState[] States() { lock (sync) { return containers.Values.Select(entry => entry.State).ToArray(); } }
+
     internal static void ClearContainers() { lock (sync) { containers.Clear(); } }
     internal static void ClearAll() { lock (sync) { containers.Clear(); } snapshots.Clear(); }
     internal static void Forget(UnitQuickSlotContainer container) { lock (sync) { containers.Remove(container.Pointer); } }
@@ -99,10 +102,10 @@ internal sealed class ItemSlotContext : IDisposable
 [HarmonyPatch(typeof(UnitQuickSlotContainer), nameof(UnitQuickSlotContainer.GetItemQuickSlotKey))]
 internal static class ReadExtraItem
 {
-    static bool Prefix(UnitQuickSlotContainer __instance, Guid __0, ref string __result)
+    static bool Prefix(UnitQuickSlotContainer __instance, Guid guid, ref string __result)
     {
         if (!ItemSlotContext.IsExtra(ItemSlotContext.Current)) return true;
-        __result = ItemSlotStorage.Read(__instance, __0, ItemSlotContext.Current);
+        __result = ItemSlotStorage.Read(__instance, guid, ItemSlotContext.Current);
         return false;
     }
 }
@@ -110,10 +113,10 @@ internal static class ReadExtraItem
 [HarmonyPatch(typeof(UnitQuickSlotContainer), nameof(UnitQuickSlotContainer.HasItemQuickSlot))]
 internal static class HasExtraItem
 {
-    static bool Prefix(UnitQuickSlotContainer __instance, Guid __0, ref bool __result)
+    static bool Prefix(UnitQuickSlotContainer __instance, Guid guid, ref bool __result)
     {
         if (!ItemSlotContext.IsExtra(ItemSlotContext.Current)) return true;
-        __result = !string.IsNullOrEmpty(ItemSlotStorage.Read(__instance, __0, ItemSlotContext.Current));
+        __result = !string.IsNullOrEmpty(ItemSlotStorage.Read(__instance, guid, ItemSlotContext.Current));
         return false;
     }
 }
@@ -121,10 +124,10 @@ internal static class HasExtraItem
 [HarmonyPatch(typeof(UnitQuickSlotContainer), nameof(UnitQuickSlotContainer.SetItemQuickSlot))]
 internal static class SetExtraItem
 {
-    static bool Prefix(UnitQuickSlotContainer __instance, Guid __0, string __1)
+    static bool Prefix(UnitQuickSlotContainer __instance, Guid guid, string itemKey)
     {
         if (!ItemSlotContext.IsExtra(ItemSlotContext.Current)) return true;
-        ItemSlotStorage.Write(__instance, __0, ItemSlotContext.Current, __1);
+        ItemSlotStorage.Write(__instance, guid, ItemSlotContext.Current, itemKey);
         return false;
     }
 }
@@ -132,10 +135,10 @@ internal static class SetExtraItem
 [HarmonyPatch(typeof(UnitQuickSlotContainer), nameof(UnitQuickSlotContainer.ClearItemQuickSlot))]
 internal static class ClearExtraItem
 {
-    static bool Prefix(UnitQuickSlotContainer __instance, Guid __0)
+    static bool Prefix(UnitQuickSlotContainer __instance, Guid guid)
     {
         if (!ItemSlotContext.IsExtra(ItemSlotContext.Current)) return true;
-        ItemSlotStorage.Write(__instance, __0, ItemSlotContext.Current, "");
+        ItemSlotStorage.Write(__instance, guid, ItemSlotContext.Current, "");
         return false;
     }
 }
@@ -145,10 +148,10 @@ internal static class ResetExtraItems
 {
     static IEnumerable<System.Reflection.MethodBase> TargetMethods() => new[] { nameof(UnitQuickSlotContainer.Reset), nameof(UnitQuickSlotContainer.OnDespawned) }
         .Select(name => AccessTools.Method(typeof(UnitQuickSlotContainer), name));
-    static void Postfix(UnitQuickSlotContainer __instance, Guid __0)
+    static void Postfix(UnitQuickSlotContainer __instance, Guid guid)
     {
         var state = ItemSlotStorage.State(__instance);
-        lock (state.Sync) state.Units.Remove(__0.ToString());
+        lock (state.Sync) state.Units.Remove(guid.ToString());
     }
 }
 
