@@ -4,21 +4,21 @@
 
 Zehn aktive Fähigkeitsplätze, ein separater Basisangriff und drei Gegenstandsplätze für Dungeon Settlers.
 
-**Version 1.0.3 für BepInEx, für das Spielupdate DS_B.0.4.29.**
+**Version 1.0.4 für BepInEx, für das Spielupdate 4 (DS_B.0.4.41).**
 
 ## Downloads
 
 | Loader | Mod-Paket |
 | --- | --- |
-| BepInEx | [Extended-Hotbar-BepInEx-1.0.3.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.3/Extended-Hotbar-BepInEx-1.0.3.zip) |
+| BepInEx | [Extended-Hotbar-BepInEx-1.0.4.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.4/Extended-Hotbar-BepInEx-1.0.4.zip) |
 
 Der Link führt direkt zum Mod-ZIP. Die automatisch erzeugten Quellcode-Archive sind keine Installationspakete.
 
-Ab 1.0.3 gibt es nur noch die BepInEx-Ausgabe. Für MelonLoader bleibt [Extended-Hotbar-1.0.2.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.2/Extended-Hotbar-1.0.2.zip) die letzte Fassung. Sie läuft auf demselben Spielbuild, wird aber nicht weiter gepflegt.
+Ab 1.0.3 gibt es nur noch die BepInEx-Ausgabe. Für MelonLoader bleibt [Extended-Hotbar-1.0.2.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.2/Extended-Hotbar-1.0.2.zip) die letzte Fassung. Sie läuft nur auf DS_B.0.4.29 und wird nicht weiter gepflegt.
 
 ## Voraussetzungen und Installation
 
-- Windows x64 und Dungeon Settlers **Steam-Build 25846389 (DS_B.0.4.29)**. Für die ältere Spielversion DS_B.0.4.23 bleibt 1.0.1 passend. Bei einem anderen Spielbuild schaltet sich die Hotbar mit einer Warnung ab.
+- Windows x64 und Dungeon Settlers **Steam-Build 27498443 (DS_B.0.4.41)**. Für DS_B.0.4.29 bleibt [1.0.3](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/tag/v1.0.3) passend, für DS_B.0.4.23 bleibt 1.0.1 passend. Bei einem anderen Spielbuild schaltet sich die Hotbar mit einer Warnung ab.
 - Separat installiertes **BepInEx 6 Unity IL2CPP x64**, getestet mit **6.0.0-be.788+5b766a3**. BepInEx 5 und Mono werden nicht unterstützt.
 - Pro Spielordner nur einen Loader verwenden. Das Paket enthält weder das Spiel noch den Loader.
 
@@ -36,7 +36,13 @@ Wähle deine Tasten selbst in den Spieloptionen. Es gibt kein vorgeschriebenes T
 
 ## Prüfstand und Grenzen
 
-1.0.3 erscheint zusammen mit Delvers Core 0.5.1. Spielbuild, Spielstandformat, Tastenbelegungen, Layout und Grafik sind gegenüber 1.0.2 unverändert. Neu in 1.0.3:
+1.0.4 erscheint zusammen mit Delvers Core 0.5.4 und läuft auf dem Spielupdate 4 (DS_B.0.4.41, Steam-Build 27498443). Spielstandformat, Tastenbelegungen, Layout und Grafik sind gegenüber 1.0.3 unverändert. Neu in 1.0.4:
+- Fingerabdruck und Patchziele passen zum Spielupdate 4.
+- Leitet ein Modloader einen Spielstand in einen anderen Ordner, bleiben die Zusatzplätze für Gegenstände erhalten, und das Speichern gelingt.
+
+Der 1.0.4-Build lief ohne Warnungen und Fehler, die 41 Offline-Prüfungen bestanden. Im Spiel geprüft mit BepInEx auf Steam-Build 27498443, zusammen mit Delvers Core 0.5.4.
+
+Die Änderungen von 1.0.3, zusammen mit Delvers Core 0.5.1 für DS_B.0.4.29:
 - Eine Leseschnittstelle für andere Mods: Sie können die Gegenstände auf den beiden zusätzlichen Itemplätzen einer Einheit lesen, ohne die Hotbar als Verweis einzubinden. Typ `DungeonSettlers10Slots.ExtendedHotbarApi`, Methode `ExtraItemKeys(string unitGuid)`.
 - Alle Patches binden die Argumente des Spiels über ihren Namen. Ein künftiges Spielupdate mit geänderten Parametern fällt so beim Patchen auf.
 - Nur noch die BepInEx-Ausgabe.
@@ -59,9 +65,9 @@ Die Änderungen von 1.0.1:
 
 Einzelheiten stehen im [Changelog](DungeonSettlers10Slots/CHANGELOG.md).
 
-Beide 1.0.2-Builds liefen ohne Warnungen und Fehler. Die Pakettests bestanden mit 33/33 für MelonLoader und 32/32 für BepInEx. Auf Steam-Build 25846389 bestanden die nativen Prüfungen in beiden Loadern: zehn Slots, Speichern und Laden, Tastaturmatrix, Gegenstandsplätze, zehn Sprachen, Rahmen und Loader-Lebenszyklus. Unter BepInEx wurde zusätzlich eine Kampagne geladen und die Hotbar mit ihren Tastennamen geprüft. In beiden Loadern wurden außerdem Kampagnen gemeinsam mit Dungeon Settlers Delvers: Core 0.4.1 und Frieren 0.4.1 geladen; Core erkannte die Ladepatches der Hotbar 1.0.2 als kompatibel, und Frieren meldet die Hotbar als kompatibel. Einzelheiten stehen im [Patchbericht](DungeonSettlers10Slots/PATCH-25846389.md).
+Beide 1.0.2-Builds liefen ohne Warnungen und Fehler. Die Pakettests bestanden mit 33/33 für MelonLoader und 32/32 für BepInEx. Auf Steam-Build 25846389 bestanden die nativen Prüfungen in beiden Loadern: zehn Slots, Speichern und Laden, Tastaturmatrix, Gegenstandsplätze, zehn Sprachen, Rahmen und Loader-Lebenszyklus. Unter BepInEx wurde zusätzlich eine Kampagne geladen und die Hotbar mit ihren Tastennamen geprüft. In beiden Loadern wurden außerdem Kampagnen gemeinsam mit Dungeon Settlers Delvers: Core 0.4.1 und Frieren 0.4.1 geladen; Core erkannte die Ladepatches der Hotbar 1.0.2 als kompatibel, und Frieren meldet die Hotbar als kompatibel.
 
-Version 1.0 bezeichnet den abgeschlossenen Funktionsumfang. Sichtbarer Kampf- und Langzeitbetrieb, Kampagnenwechsel, alle Auflösungen und beliebige Fremdmod-Kombinationen sind dadurch nicht vollständig geprüft. Die Prüfläufe veränderten keine reale Kampagne, persönlichen Tastenbelegungen oder Steam-Dateien. Abweichende Spielcode- oder Metadaten-Fingerabdrücke werden weiterhin blockiert.
+Version 1.0 bezeichnet den abgeschlossenen Funktionsumfang. Sichtbarer Kampf- und Langzeitbetrieb, Kampagnenwechsel, alle Auflösungen und beliebige Fremdmod-Kombinationen sind dadurch nicht vollständig geprüft. Abweichende Spielcode- oder Metadaten-Fingerabdrücke werden weiterhin blockiert.
 
 Der getestete BepInEx-Loader meldet `Class::Init signatures have been exhausted, using a substitute!`; die dokumentierten Tests bestehen trotz dieser Meldung.
 

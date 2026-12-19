@@ -198,7 +198,7 @@ internal static class RefreshExtraSkills
 
     static void Postfix(QuickSlotUI __instance, IEntity user, Il2CppStringArray quickSlots, IInMapDataSupplier inMapData)
     {
-        // Verified in native code: InitSkillUI iterates _skillSlots.Count,
+        // InitSkillUI iterates _skillSlots.Count,
         // RefreshSkillUI iterates quickSlots.Length. Both already handle every
         // extra slot, and InitSkillUI sets empty icons and owner/index itself.
         if (DungeonSettlers10SlotsMod.RunUiAudits) HotbarDiagnostics.CheckOnce(__instance);

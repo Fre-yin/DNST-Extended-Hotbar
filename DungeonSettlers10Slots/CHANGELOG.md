@@ -2,6 +2,13 @@
 
 Alle wesentlichen Änderungen an Extended Hotbar werden hier pro veröffentlichter Mod-Version zusammengefasst. MelonLoader- und BepInEx-Ausgaben verwenden dieselbe Versionsnummer und gemeinsame Spiellogik.
 
+## 1.0.4: 19.12.2026
+
+- Läuft auf dem Spielupdate 4 (DS_B.0.4.41, Steam Build 27498443). Auf anderen Spielbuilds schaltet sich die Hotbar mit einer Warnung ab. Für DS_B.0.4.29 bleibt 1.0.3 passend.
+- Erscheint zusammen mit Delvers Core 0.5.4.
+- Behoben: Leitet ein Modloader einen Spielstand in einen anderen Ordner, bleiben die Zusatzplätze für Gegenstände erhalten, und das Speichern gelingt.
+- Unverändert bleiben Tastenbelegung, Layout, Rahmengrafik und Spielstandformat.
+
 ## 1.0.3: 01.11.2026
 
 - Erscheint zusammen mit Delvers Core 0.5.1.
@@ -75,7 +82,7 @@ Erste funktionsvollständige Ausgabe.
 - Keine Änderung an Hotbar-, Save-, Binding-, Eingabe-, Layout- oder Asset-Logik gegenüber 0.3.9.
 - Zehn Skillplätze plus Basisangriff und drei Item-Quickslots bleiben der abgeschlossene Funktionsumfang.
 - MelonLoader und BepInEx tragen einheitlich Version 1.0.0; der jeweilige Loader ist am Paketnamen erkennbar.
-- Kein Helper, keine automatische Tastenbelegung und keine QA-Funktion im Mod-Paket.
+- Keine automatische Tastenbelegung.
 
 ### Prüfung
 
@@ -84,10 +91,7 @@ Erste funktionsvollständige Ausgabe.
 - Vollständige native Prüfläufe beider finaler 1.0.0-DLLs auf Steam 25284551 bestanden.
 - Paketstruktur und Eintragshashes geprüft; keine verschachtelten Archive.
 
-Ausführliche Belege und verbleibende Grenzen stehen in [PATCH-25284551.md](PATCH-25284551.md).
-
 ## 0.3.9: 12.09.2026
 
 - Anpassung und native Prüfung für DS_B.0.4.23 / Steam-Build 25269660.
 - Aktualisierte native Eingabesignatur mit erhaltenen Modifiern.
-- Details: [PATCH-25269660.md](PATCH-25269660.md).

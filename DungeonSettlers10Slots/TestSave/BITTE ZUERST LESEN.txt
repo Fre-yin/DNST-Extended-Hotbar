@@ -9,7 +9,7 @@ Gespeichert mit Dungeon Settlers DS_B.0.4.17, passend zu Extended Hotbar 0.3.6.
 
 SO FÜGST DU DEN SPIELSTAND HINZU
 
-1. Beende Dungeon Settlers und eine eventuell laufende Testkopie.
+1. Beende Dungeon Settlers, auch eine eventuell laufende zweite Spielkopie.
 
 2. Sichere deine bisherigen Spielstände:
    Drücke die Windows-Taste und R gleichzeitig und füge diese Zeile ein:
@@ -69,15 +69,13 @@ Der Spielstand ist eine freiwillige Demo, kein unter MIT lizenzierter
 Bestandteil des Modcodes. Rechte an Spielinhalten bleiben bei den jeweiligen
 Rechteinhabern. Siehe LICENSING.txt im übergeordneten Mod-Paket.
 
-Wenn du diesen aktualisierten Stand bereits selbst gespeichert hast, musst du
-ihn nicht erneut importieren. Bewahre beim Wechsel von der älteren Demo deinen
-bisherigen Stand zuerst außerhalb des Saves-Ordners als Sicherung auf.
+Bewahre beim Wechsel von der älteren Demo deinen bisherigen Stand zuerst
+außerhalb des Saves-Ordners als Sicherung auf.
 Kopien derselben Kampagne teilen sich ihre automatischen Speicherplätze.
 Deshalb vorher sichern – auch wenn du manuell unter einem neuen Namen speicherst.
 
 Fehlt der Eintrag unter "Laden"? Prüfe den Kopierort und starte das Spiel
 vollständig neu. Lösche dafür nicht deine anderen Spielstände.
-Der Import auf einem anderen Benutzerprofil muss noch ausprobiert werden.
 
 Spiele diesen Teststand mit aktivem Extended Hotbar. Zum Weiterspielen ohne Mod
 verwende eine Sicherung von vor der Mod, damit keine Zusatzbelegungen verloren gehen.

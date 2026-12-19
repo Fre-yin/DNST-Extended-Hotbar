@@ -3,8 +3,7 @@ using Il2CppRefactor.Util;
 
 internal static class LocalizationChecks
 {
-    // Two native rows only, read from build 25124554 TextKeyTable, path ID
-    // -1601464976024264656. All ten selectable LanguageType values; untranslated
+    // The game's own texts of two rows. All ten selectable LanguageType values; untranslated
     // TODO columns for non-selectable languages are not advertised as support.
     internal static readonly (string Language, string Skill, string Item, string SkillPattern, string ItemPattern)[] Rows =
     {

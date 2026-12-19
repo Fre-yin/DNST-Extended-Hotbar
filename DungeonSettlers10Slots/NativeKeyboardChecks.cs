@@ -235,7 +235,7 @@ internal static class NativeKeyboardChecks
         CombatBindingPreset.Verify(combat.Cast<IKeySettingReader>());
         foreach (var original in CombatBindingPreset.OriginalDefaults.Where(value => !CombatBindingPreset.IsTarget(value.InputType)))
         {
-            // DS_B.0.4.12 ApplyBindings (RVA 5F2300, branch 5F271B)
+            // The game's ApplyBindings
             // deliberately discards input IDs 0x41..0x46, although the raw
             // factory still emits three of those developer bindings. Assert
             // their removal instead of mistaking native filtering for damage.

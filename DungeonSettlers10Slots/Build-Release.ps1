@@ -116,4 +116,4 @@ try {
     }
 } finally { $opened.Dispose() }
 Get-FileHash -LiteralPath $archive -Algorithm SHA256
-Write-Output "Extended Hotbar user package: $archive ($($packageFiles.Count)/$($packageFiles.Count) ZIP entries verified; no QA, legacy DLL or developer documents)"
+Write-Output "Extended Hotbar user package: $archive ($($packageFiles.Count)/$($packageFiles.Count) ZIP entries verified)"

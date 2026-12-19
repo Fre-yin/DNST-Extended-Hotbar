@@ -57,3 +57,67 @@ try {
 "$((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash)  $name.zip" |
     Set-Content -LiteralPath "$archive.sha256.txt" -Encoding ascii
 Write-Output $archive
+
+# The package for the Dungeon Settlers Modded loader (its docs/MODDING.md, sections 8 and 9): one folder
+# <id>/ with mod.json, the plugin's files and the license texts. mod.json lists every file's sha256 under
+# platforms.any.files (the loader's key for BepInEx plugins). The entries carry one fixed time, so the
+# same files give the same zip. Only built here, never published.
+function Assert-NoLocalPath([byte[]]$Bytes, [string]$Artifact) {
+    foreach ($encoding in @([Text.Encoding]::Latin1, [Text.Encoding]::Unicode)) {
+        if ($encoding.GetString($Bytes).IndexOf(':\Users\', [StringComparison]::OrdinalIgnoreCase) -ge 0) {
+            throw "Local user path found in loader package file: $Artifact"
+        }
+    }
+}
+$loaderId = 'extended-hotbar'
+$loaderArchive = Join-Path $PSScriptRoot "dist\$loaderId-$version.zip"
+if (Test-Path -LiteralPath $loaderArchive) { throw 'Loader output exists. Keep previous packages; use a new version for a new package.' }
+$gameBuild = [regex]::Match((Get-Content -LiteralPath (Join-Path $shared 'DungeonSettlers10SlotsMod.cs') -Raw), 'Steam build (\d+)').Groups[1].Value
+if (-not $gameBuild) { throw 'Game build not found in DungeonSettlers10SlotsMod.cs.' }
+$loaderEntries = [ordered]@{}
+foreach ($key in ($files.Keys | Sort-Object)) {
+    if ($key -eq 'README.md') { continue } # Describes the manual install; the loader installs by itself.
+    $relative = if ($key.StartsWith("$plugin/", [StringComparison]::Ordinal)) { $key.Substring($plugin.Length + 1) } else { $key }
+    $loaderEntries[$relative] = [IO.File]::ReadAllBytes($files[$key])
+}
+$loaderHashes = [ordered]@{}
+foreach ($entry in $loaderEntries.GetEnumerator()) {
+    Assert-NoLocalPath $entry.Value "$loaderId/$($entry.Key)"
+    $loaderHashes[$entry.Key] = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($entry.Value)).ToLowerInvariant()
+}
+$manifest = [ordered]@{
+    id = $loaderId; name = 'Extended Hotbar'; version = $version; author = 'Fre-yin'; kind = 'bepinex'
+    scope = 'gameplay'; save_dependent = $true; game_builds = @($gameBuild)
+    platforms = [ordered]@{ any = [ordered]@{ files = $loaderHashes } }
+}
+$manifestBytes = [Text.UTF8Encoding]::new($false).GetBytes(($manifest | ConvertTo-Json -Depth 6) + "`n")
+Assert-NoLocalPath $manifestBytes "$loaderId/mod.json"
+$stamp = [DateTimeOffset]::new(2026, 1, 1, 0, 0, 0, [TimeSpan]::Zero)
+$stream = [IO.File]::Open($loaderArchive, [IO.FileMode]::CreateNew)
+try {
+    $zip = [IO.Compression.ZipArchive]::new($stream, [IO.Compression.ZipArchiveMode]::Create)
+    try {
+        $all = @(@{ Name = 'mod.json'; Bytes = $manifestBytes })
+        foreach ($entry in $loaderEntries.GetEnumerator()) { $all += @{ Name = $entry.Key; Bytes = $entry.Value } }
+        foreach ($entry in $all) {
+            $item = $zip.CreateEntry("$loaderId/$($entry.Name)", [IO.Compression.CompressionLevel]::Optimal)
+            $item.LastWriteTime = $stamp
+            $writer = $item.Open()
+            try { $writer.Write($entry.Bytes, 0, $entry.Bytes.Length) } finally { $writer.Dispose() }
+        }
+    } finally { $zip.Dispose() }
+} finally { $stream.Dispose() }
+$zip = [IO.Compression.ZipFile]::OpenRead($loaderArchive)
+try {
+    $expected = @("$loaderId/mod.json") + @($loaderHashes.Keys | ForEach-Object { "$loaderId/$_" })
+    if (Compare-Object @($expected | Sort-Object) @($zip.Entries.FullName | Sort-Object)) { throw 'Unexpected loader ZIP contents.' }
+    foreach ($entry in $loaderHashes.GetEnumerator()) {
+        $reader = $zip.GetEntry("$loaderId/$($entry.Key)").Open()
+        try { $actual = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($reader)).ToLowerInvariant() }
+        finally { $reader.Dispose() }
+        if ($actual -ne $entry.Value) { throw "Loader ZIP hash mismatch: $($entry.Key)" }
+    }
+} finally { $zip.Dispose() }
+"$((Get-FileHash -LiteralPath $loaderArchive -Algorithm SHA256).Hash)  $loaderId-$version.zip" |
+    Set-Content -LiteralPath "$loaderArchive.sha256.txt" -Encoding ascii
+Write-Output $loaderArchive

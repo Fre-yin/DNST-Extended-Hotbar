@@ -1,0 +1,4 @@
+Runs on game update 4 (DS_B.0.4.41, Steam build 27498443). For DS_B.0.4.29, use 1.0.3.
+Released together with Delvers Core 0.5.4.
+Fixed: when a mod loader routes a save to another folder, the extra item slots are kept and the save succeeds.
+Key bindings, layout, artwork and save format are unchanged.

@@ -10,6 +10,7 @@
   <ItemGroup>
     <Compile Include="../../DungeonSettlers10Slots/ItemSlotState.cs" Link="ItemSlotState.cs" />
     <Compile Include="../../DungeonSettlers10Slots/ItemSlotLookup.cs" Link="ItemSlotLookup.cs" />
+    <Compile Include="../../DungeonSettlers10Slots/SavePathMatch.cs" Link="SavePathMatch.cs" />
     <Compile Include="../../DungeonSettlers10Slots/ItemSlotSaveCodec.cs" Link="ItemSlotSaveCodec.cs" />
     <Compile Include="../../DungeonSettlers10Slots/BoundedSnapshotCache.cs" Link="BoundedSnapshotCache.cs" />
     <Compile Include="../../DungeonSettlers10Slots/SlotText.cs" Link="SlotText.cs" />

@@ -1,4 +1,4 @@
-# Extended Hotbar: BepInEx 1.0.3
+# Extended Hotbar: BepInEx 1.0.4
 
 Zehn aktive Skill-Slots, separater Basisangriff und drei Item-Slots für
 Dungeon Settlers. Ab 1.0.3 gibt es nur noch diese BepInEx-Ausgabe; für
@@ -8,7 +8,7 @@ bleiben bestehen.
 
 ## Voraussetzungen
 
-- Windows x64; Steam-Build 25846389 (DS_B.0.4.29).
+- Windows x64; Steam-Build 27498443 (DS_B.0.4.41). Für DS_B.0.4.29 bleibt 1.0.3 passend.
 - Separates Spielverzeichnis mit BepInEx **Unity.IL2CPP win-x64**, getestet mit
   **6.0.0-be.788+5b766a3**. BepInEx 5 / Mono ist hierfür falsch.
 - Steam muss mit einer berechtigten Spielinstallation verfügbar sein.
@@ -43,7 +43,7 @@ Keine Spielstände werden durch dieses Plugin-Paket importiert. Bestehende
 Tastenbelegungen werden beim normalen Start nicht automatisch überschrieben.
 
 Falls Steam beim direkten Start zurück zur Originalinstallation springt:
-für die lokale Entwicklungskopie eine `steam_appid.txt` mit `2798330` neben
+für diese Spielkopie eine `steam_appid.txt` mit `2798330` neben
 der EXE verwenden und das Arbeitsverzeichnis auf diese Kopie setzen. Steam
 und die normale Spielberechtigung bleiben erforderlich.
 Diese Datei gehört nicht zum Plugin-Paket.
@@ -58,21 +58,26 @@ das Entfernen des Plugins ist keine Spielstand-Konvertierung zu Vanilla.
 
 ## Prüfstand und Grenzen
 
-Am 10.10.2026 auf Steam-Build 25846389 (DS_B.0.4.29) geprüft, unter BepInEx
-und unter MelonLoader: beide Loader-Builds, reine Datentests, native zehn Slots,
+1.0.2 wurde am 10.10.2026 auf Steam-Build 25846389 (DS_B.0.4.29) geprüft, unter
+BepInEx und unter MelonLoader: beide Loader-Builds, reine Datentests, native zehn Slots,
 GUID-Trennung, Save/Load inklusive tatsächlichem temporärem Dateischreiben,
 Erhalt alter 12-Slot-Daten, drei Item-Slots, Tastaturfilter und Belegungen,
 Tastennamen nach Tastaturlayout, zehn Sprachen, Rahmen-Lebensdauer sowie
 BepInEx-Update-/Szenen-/Quit-Callbacks. Zusätzlich: Skill- und Item-Kontextmenüs
 mit None, Shift, Ctrl und Alt. Unter BepInEx wurde außerdem eine Kampagne geladen
-und die Hotbar mit ihren Tastennamen geprüft. BepInEx beendet den Test sauber.
+und die Hotbar mit ihren Tastennamen geprüft.
 In beiden Loadern wurden Kampagnen gemeinsam mit Dungeon Settlers Delvers: Core 0.4.1
 und Frieren 0.4.1 geladen; beide erkennen die Hotbar 1.0.2 als kompatibel.
-Aktuelle Details: `../DungeonSettlers10Slots/PATCH-25846389.md` im Quellbaum.
-`VALIDATION.md` enthält historische Tests auf 0.4.19.
 
-1.0.3 erscheint zusammen mit Delvers Core 0.5.1, auf demselben
-Spielbuild. Neu ist eine Leseschnittstelle für andere Mods
+1.0.4 erscheint zusammen mit Delvers Core 0.5.4 und läuft auf dem Spielupdate 4
+(DS_B.0.4.41, Steam-Build 27498443). Leitet ein Modloader einen Spielstand in
+einen anderen Ordner, bleiben die Zusatzplätze für Gegenstände erhalten, und das
+Speichern gelingt. Spielstandformat, Tastenbelegungen und Layout bleiben
+unverändert. Der Build lief ohne Warnungen und Fehler, 41 Offline-Prüfungen
+bestanden. Im Spiel geprüft mit BepInEx auf Steam-Build 27498443, zusammen mit
+Delvers Core 0.5.4.
+
+1.0.3 erschien zusammen mit Delvers Core 0.5.1, auf DS_B.0.4.29. Neu ist eine Leseschnittstelle für andere Mods
 (`DungeonSettlers10Slots.ExtendedHotbarApi.ExtraItemKeys`), und alle Patches
 binden die Argumente des Spiels über ihren Namen. Spielstandformat,
 Tastenbelegungen und Layout bleiben unverändert. Der Build lief ohne Warnungen
@@ -93,9 +98,8 @@ Die nativen Prüfläufe einschließlich UI-Prüfungen bestanden mit geladener
 Kampagne, gemeinsam mit Dungeon Settlers Delvers: Core 0.2.0.
 Details: `../DungeonSettlers10Slots/CHANGELOG.md`.
 
-Noch offen: tatsächliche Tastendrücke und sichtbare Hotbar im Kampf, längere
-Kampagnen und Zusammenspiel mit weiteren BepInEx-Mods. Die neue Kopie enthält
-nur diese Hotbar, nicht automatisch die übrigen MelonLoader-Addons.
+Nicht vollständig geprüft: Tastendrücke im Kampf, längere Kampagnen und das
+Zusammenspiel mit weiteren BepInEx-Mods.
 
 Der getestete Loader meldet `Class::Init signatures have been exhausted,
 using a substitute!`. Die genannten Tests bestehen trotzdem. Diese Loader-
@@ -116,25 +120,30 @@ pwsh -File .\DungeonSettlersHotbar.BepInEx\Build-Package.ps1 -GameDir $gameDir
 ```
 
 Das Paket enthält nur Plugin, Rahmen und Hinweise; kein Spiel, keinen Loader,
-keine generierten DLLs und keinen Testspielstand. Keine GitHub-Aktion erfolgt
-durch das Build-Skript. `DungeonSettlers10Slots` ist als gemeinsamer Quellordner
+keine generierten DLLs und keinen Testspielstand. Das Build-Skript lädt nichts
+hoch. `DungeonSettlers10Slots` ist als gemeinsamer Quellordner
 weiterhin erforderlich; dort verbleibt auch der MelonLoader-Einstieg.
 
 ## English summary
 
-Feature-complete BepInEx 6 Unity IL2CPP x64 port tested with Steam build 25846389
-(DS_B.0.4.29).
+Feature-complete BepInEx 6 Unity IL2CPP x64 port for Steam build 27498443
+(DS_B.0.4.41). For DS_B.0.4.29, use 1.0.3.
 Install the package's `BepInEx` folder into a separate BepInEx game copy, with
 the plugin DLL and its adjacent assets kept together. Never mix loaders.
 Extra bindings start empty; existing bindings are preserved. Choose keys in
 the game options; no number-key, Q/E/R or Shift preset is applied. Both copies share
 the real save/settings directory: back up first, close all copies, and begin
-with a new test campaign. Native tests on 0.4.29 passed for slots, persistence,
+with a new test campaign. For 1.0.2, native tests on 0.4.29 passed for slots, persistence,
 bindings, key names per keyboard layout, localization, frame lifetime, loader callbacks
 and None/Shift/Ctrl/Alt context-menu routing; a loaded campaign passed the key-name check.
 Under both loaders, campaigns were loaded alongside Delvers Core 0.4.1 and Frieren 0.4.1;
 both recognize Hotbar 1.0.2 as compatible.
-1.0.3 is released together with Delvers Core 0.5.1 on the same game build. It adds a
+1.0.4 is released together with Delvers Core 0.5.4 and runs on game update 4
+(DS_B.0.4.41, Steam build 27498443). When a mod loader routes a save to another
+folder, the extra item slots are kept and the save succeeds. The build completed
+without warnings or errors and 41 offline checks passed. Tested in game with
+BepInEx on Steam build 27498443, together with Delvers Core 0.5.4.
+1.0.3 was released together with Delvers Core 0.5.1 on DS_B.0.4.29. It adds a
 read-only interface for other mods (`DungeonSettlers10Slots.ExtendedHotbarApi.ExtraItemKeys`)
 and binds all patch arguments by name. From 1.0.3 on only the BepInEx build is
 provided; MelonLoader users stay on 1.0.2. The build completed without warnings
@@ -147,6 +156,6 @@ and author and license notes are unified.
 with a warning instead of a load error, and its log no longer contains the local
 game folder. It also makes save-path matching more robust and fixes the
 UI-audit frame check. Its native checks, including the UI
-checks, passed with a loaded campaign alongside Delvers Core 0.2.0. Real combat, visible HUD,
-long sessions and third-party compatibility still require playtesting.
+checks, passed with a loaded campaign alongside Delvers Core 0.2.0. Key presses in combat,
+long sessions and other mods are not fully tested.
 Original mod code is MIT; the edited game artwork is not. See the notices.

@@ -61,7 +61,7 @@ the game folder, not the entire source-code package.
 
 INSTALLATION
 
-1. Close the game and any separate test copy.
+1. Close the game and any second copy of it.
 
 2. Back up your saves first. Press Windows+R and paste:
 

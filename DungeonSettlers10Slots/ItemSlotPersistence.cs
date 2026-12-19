@@ -27,10 +27,13 @@ internal static class SaveItemExtension
     {
         internal readonly WriteContext Previous;
         internal string Path;
+        internal string SaveName;
         internal ItemSlotState State;
         internal bool CampaignPrepared;
         internal bool Failed;
         internal WriteContext(WriteContext previous) { Previous = previous; }
+        internal bool IsCampaignFile(string path) =>
+            SavePathMatch.IsCampaignFile(path, Path, () => SaveLoadHelper.GetCampaignSavePath(SaveName));
     }
     [ThreadStatic] internal static WriteContext Current;
 
@@ -43,7 +46,8 @@ internal static class SaveItemExtension
                 throw new InvalidOperationException("Zuordnung der Itemslot-Zusatzdaten fehlt.");
             if (state.SaveBlockReason != null) throw new InvalidOperationException(state.SaveBlockReason);
             Current.State = state;
-            Current.Path = SaveLoadHelper.GetCampaignSavePath(saveData.CampaignSaveHeader.SaveName);
+            Current.SaveName = saveData.CampaignSaveHeader.SaveName;
+            Current.Path = SaveLoadHelper.GetCampaignSavePath(Current.SaveName);
             if (string.IsNullOrEmpty(Current.Path)) throw new InvalidOperationException("Kampagnenpfad fehlt.");
             return true;
         }
@@ -65,19 +69,6 @@ internal static class SaveItemExtension
         if (__state == null || __state.Failed || !__state.CampaignPrepared) __result = false;
     }
 
-    // Same file, regardless of separators or relative segments in either spelling.
-    internal static bool SamePath(string left, string right)
-    {
-        if (string.Equals(left, right, StringComparison.OrdinalIgnoreCase)) return true;
-        if (string.IsNullOrEmpty(left) || string.IsNullOrEmpty(right)) return false;
-        try
-        {
-            return string.Equals(System.IO.Path.GetFullPath(left), System.IO.Path.GetFullPath(right),
-                StringComparison.OrdinalIgnoreCase);
-        }
-        catch (Exception) { return false; }
-    }
-
     static void Finalizer(WriteContext __state) => Current = __state?.Previous;
 }
 
@@ -89,7 +80,7 @@ internal static class SaveItemExtension
             var context = SaveItemExtension.Current;
             if (context == null) return true;
             if (context.Failed) return false; // Also suppress the subsequent save-header write.
-            if (!SaveItemExtension.SamePath(path, context.Path)) return true;
+            if (!context.IsCampaignFile(path)) return true;
             if (context.CampaignPrepared) return true;
             try
             {
@@ -110,7 +101,7 @@ internal static class SaveItemExtension
     static void Finalizer(Exception __exception, string path)
     {
         var context = SaveItemExtension.Current;
-        if (__exception != null && context != null && SaveItemExtension.SamePath(path, context.Path))
+        if (__exception != null && context != null && context.IsCampaignFile(path))
             context.Failed = true;
     }
 }

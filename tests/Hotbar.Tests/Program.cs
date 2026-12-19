@@ -93,6 +93,39 @@ Test("extra item lookup takes the first container that knows the unit", () =>
     var keys = ItemSlotLookup.ExtraKeys(new[] { other, state }, id);
     Check(keys[0] == "" && keys[1] == "ITEM_Ointment");
 });
+Test("save path: an unchanged campaign path is recognized without a second lookup", () =>
+{
+    var path = Path.Combine(Path.GetTempPath(), "Saves", "Hero.json");
+    var lookups = 0;
+    Check(SavePathMatch.IsCampaignFile(path, path, () => { lookups++; return path; }));
+    Check(SavePathMatch.IsCampaignFile(path.Replace('\\', '/'), path, () => { lookups++; return path; }));
+    Check(lookups == 0);
+});
+Test("save path: a loader that routes the save between prefix and write is followed", () =>
+{
+    // The Dungeon Settlers Modded Loader: the prefix sees its own folder, the native SaveFile hook then routes
+    // the new save name of a normal world to the game's folder before the file is written.
+    var loader = Path.Combine(Path.GetTempPath(), "profiles", "modded", "Saves", "Hero.json");
+    var game = Path.Combine(Path.GetTempPath(), "LocalLow", "Saves", "Hero.json");
+    var routed = false;
+    Func<string> current = () => routed ? game : loader;
+    routed = true;
+    Check(SavePathMatch.IsCampaignFile(game, loader, current));
+    Check(!SavePathMatch.IsCampaignFile(Path.Combine(Path.GetTempPath(), "LocalLow", "Saves", "SaveHeaders.json"), loader, current));
+    Check(!SavePathMatch.IsCampaignFile(Path.Combine(Path.GetTempPath(), "LocalLow", "Saves", "Other.json"), loader, current));
+});
+Test("save path: without a loader nothing else is accepted, and a failing lookup keeps the prepared path", () =>
+{
+    var path = Path.Combine(Path.GetTempPath(), "Saves", "Hero.json");
+    var other = Path.Combine(Path.GetTempPath(), "Saves", "Hero2.json");
+    Check(!SavePathMatch.IsCampaignFile(other, path, () => path));
+    Check(!SavePathMatch.IsCampaignFile(other, path, () => throw new InvalidOperationException()));
+    Check(SavePathMatch.IsCampaignFile(path, path, () => throw new InvalidOperationException()));
+    Check(!SavePathMatch.IsCampaignFile(other, path, () => null));
+    Check(!SavePathMatch.IsCampaignFile(other, path, null));
+});
+Test("a campaign file written without the extension loads with empty extra slots", () =>
+    Check(ItemSlotSaveCodec.Decode("{\"PlayerUnitsSaveData\":{}}").Units.Count == 0));
 Test("Harmony patches bind game arguments by name, never by position", () =>
 {
     // __0, __1, … silently bind the wrong value under BepInEx when the game inserts a parameter.
@@ -109,8 +142,21 @@ Test("Harmony patches bind game arguments by name, never by position", () =>
         .Select(entry => Path.GetFileName(entry.file) + ":" + (entry.i + 1)).ToArray();
     if (found.Length > 0) throw new Exception("positional Harmony arguments: " + string.Join(", ", found));
 });
+Test("version is the same in both projects and both plugin entry points", () =>
+{
+    var source = AppContext.BaseDirectory;
+    while (source != null && !Directory.Exists(Path.Combine(source, "DungeonSettlers10Slots"))) source = Path.GetDirectoryName(source);
+    Check(source != null);
+    string Find(string file, string pattern) =>
+        System.Text.RegularExpressions.Regex.Match(File.ReadAllText(Path.Combine(source, file)), pattern).Groups[1].Value;
+    var version = Find("DungeonSettlersHotbar.BepInEx/DungeonSettlersHotbar.BepInEx.csproj", @"<Version>([0-9.]+)</Version>");
+    Check(version.Length > 0);
+    Check(Find("DungeonSettlers10Slots/DungeonSettlers10Slots.csproj", @"<Version>([0-9.]+)</Version>") == version);
+    Check(Find("DungeonSettlersHotbar.BepInEx/Plugin.cs", @"""Extended Hotbar \(BepInEx\)"", ""([0-9.]+)""") == version);
+    Check(Find("DungeonSettlers10Slots/MelonEntry.cs", @"""Extended Hotbar"", ""([0-9.]+)""") == version);
+});
 if (args.Length == 1)
-    Test("real sandbox autosave read-only roundtrip", () =>
+    Test("real autosave read-only roundtrip", () =>
     {
         var json = File.ReadAllText(args[0]);
         var state = ItemSlotSaveCodec.Decode(json);

@@ -69,7 +69,7 @@ Spielordner, nicht das komplette Quellcode-Paket.
 
 SO INSTALLIERST DU DIE MOD
 
-1. Beende das Spiel. Falls noch eine Testkopie läuft, schließe auch diese.
+1. Beende das Spiel. Falls eine zweite Spielkopie läuft, schließe auch diese.
 
 2. Sichere zuerst deine Spielstände:
    Drücke die Windows-Taste und R gleichzeitig. Füge diese Zeile ein:

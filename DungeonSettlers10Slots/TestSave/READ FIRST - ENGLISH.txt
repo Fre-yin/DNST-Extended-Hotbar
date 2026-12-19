@@ -7,7 +7,7 @@ Saved in Dungeon Settlers DS_B.0.4.17, for Extended Hotbar 0.3.6.
 
 ADDING THE SAVE
 
-1. Close the game and any separate test copy.
+1. Close the game and any second copy of it.
 
 2. Back up your existing saves. Press Windows+R and paste:
 
@@ -55,15 +55,13 @@ or someone else's settings.
 This optional demo save is not MIT-licensed mod code. Rights to game content
 remain with the respective owners. See LICENSING.txt in the parent mod package.
 
-If you already saved this updated version yourself, you do not need to import it.
 When upgrading from the older demo, keep your previous save backed up outside
 the Saves folder before copying the updated file.
 Copies of the same campaign share its autosave slots, even if you choose
 a different manual save name. Back up existing progress first.
 
 If the save is missing from Load, check its folder and restart the game.
-Do not delete your other saves. Import on a different user profile still
-needs to be tried.
+Do not delete your other saves.
 
 Use this demo with the mod enabled. To play without the mod, use a backup
 from before the mod to avoid losing additional assignments.

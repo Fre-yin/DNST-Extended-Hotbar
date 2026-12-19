@@ -2,14 +2,14 @@ EXTENDED HOTBAR
 
 More room for skills and items in Dungeon Settlers.
 
-Extended Hotbar expands the game's hotbar to 10 active skill slots, a separate basic attack and 3 item quickslots. Version 1.0.3 is released together with Delvers Core 0.5.1 and runs on the game update DS_B.0.4.29. The layout, artwork, key bindings and save format are unchanged, so you can update without resetting your settings or migrating your saves.
+Extended Hotbar expands the game's hotbar to 10 active skill slots, a separate basic attack and 3 item quickslots. Version 1.0.4 is released together with Delvers Core 0.5.4 and runs on game update 4 (DS_B.0.4.41). The layout, artwork, key bindings and save format are unchanged, so you can update without resetting your settings or migrating your saves.
 
 DOWNLOADS
 
-Extended Hotbar - BepInEx 1.0.3
+Extended Hotbar BepInEx 1.0.4
 For BepInEx 6 Unity IL2CPP x64.
 
-From 1.0.3 on there is only the BepInEx download. The MelonLoader file stays at 1.0.2. It runs on the same game build but is no longer maintained.
+From 1.0.3 on there is only the BepInEx download. The MelonLoader file stays at 1.0.2. It runs only on DS_B.0.4.29 and is no longer maintained.
 
 WHAT IT DOES
 
@@ -23,7 +23,7 @@ WHAT IT DOES
 REQUIREMENTS
 
 • Windows x64.
-• Dungeon Settlers Steam build 25846389 (DS_B.0.4.29). For the older game version DS_B.0.4.23, use 1.0.1.
+• Dungeon Settlers Steam build 27498443 (DS_B.0.4.41). For the previous game version DS_B.0.4.29, use 1.0.3.
 • BepInEx 6 Unity IL2CPP x64, installed separately, tested with 6.0.0-be.788+5b766a3.
 
 BepInEx 5 and BepInEx Mono are not supported. Do not run MelonLoader and BepInEx in the same game installation. The game and mod loader are not included. If the game code or metadata does not match the supported build, the mod disables itself with a warning.
@@ -39,24 +39,24 @@ INSTALLATION AND UPDATING
 
 There is no required key profile. Existing binding conflicts are not cleared automatically, so check for overlapping assignments when setting up the new slots.
 
-WHAT CHANGED IN 1.0.3
+WHAT CHANGED IN 1.0.4
 
-• Released together with Delvers Core 0.5.1.
-• Only the BepInEx download from this version on. MelonLoader stays on 1.0.2.
-• New read-only interface for other mods, see the README on GitHub.
-• Patches bind the game's arguments by name. Behavior is unchanged.
+• Runs on game update 4 (DS_B.0.4.41, Steam build 27498443). For DS_B.0.4.29, use 1.0.3.
+• Released together with Delvers Core 0.5.4.
+• Fixed: when a mod loader routes a save to another folder, the extra item slots are kept and the save succeeds.
+• Key bindings, layout, artwork and save format are unchanged.
 
 SAVES AND COMPATIBILITY
 
 Back up important saves before installing or updating any mod. Removing Extended Hotbar does not convert a modded save back to a vanilla save. Reassigning controls in the game options can usually resolve leftover additional bindings.
 
-Delvers Core 0.5.1 can use the new interface to read items on the additional slots. Without Delvers the Hotbar works exactly as before.
+Delvers Core 0.5.4 can use the interface to read items on the additional slots. Without Delvers the Hotbar works exactly as before.
 
 Earlier testing found severe 1 to 3 second freezes when selecting characters with Tic's Settler Toolkit 1.0.0 active. Extended Hotbar alone did not show that lag. Avoid using both mods together during normal play until this combination has been checked again. If the issue also occurs without the toolkit, please include your full mod list and loader log in a report.
 
 TESTING AND LIMITATIONS
 
-The 1.0.3 package built with 0 warnings and 0 errors, and 36 offline checks passed. The connection to the game is unchanged from 1.0.2, whose native checks passed on Steam build 25846389. Tested in game with BepInEx on Steam build 25846389, together with Delvers Core 0.5.1.
+The 1.0.4 package built with 0 warnings and 0 errors, and 41 offline checks passed. Tested in game with BepInEx on Steam build 27498443, together with Delvers Core 0.5.4.
 
 These checks do not cover every campaign state, long play session, resolution or combination of third-party mods. The tested BepInEx loader may print "Class::Init signatures have been exhausted, using a substitute!"; the documented tests passed despite that message. If you encounter a problem, include the relevant log rather than assuming any warning is harmless.
 
