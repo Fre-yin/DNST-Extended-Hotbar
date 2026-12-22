@@ -4,13 +4,13 @@
 
 Zehn aktive Fähigkeitsplätze, ein separater Basisangriff und drei Gegenstandsplätze für Dungeon Settlers.
 
-**Version 1.0.4 für BepInEx, für das Spielupdate 4 (DS_B.0.4.41).**
+**Version 1.0.5 für BepInEx, für die Spielversion DS_B.0.4.42.**
 
 ## Downloads
 
 | Loader | Mod-Paket |
 | --- | --- |
-| BepInEx | [Extended-Hotbar-BepInEx-1.0.4.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.4/Extended-Hotbar-BepInEx-1.0.4.zip) |
+| BepInEx | [Extended-Hotbar-BepInEx-1.0.5.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.5/Extended-Hotbar-BepInEx-1.0.5.zip) |
 
 Der Link führt direkt zum Mod-ZIP. Die automatisch erzeugten Quellcode-Archive sind keine Installationspakete.
 
@@ -18,7 +18,7 @@ Ab 1.0.3 gibt es nur noch die BepInEx-Ausgabe. Für MelonLoader bleibt [Extended
 
 ## Voraussetzungen und Installation
 
-- Windows x64 und Dungeon Settlers **Steam-Build 27498443 (DS_B.0.4.41)**. Für DS_B.0.4.29 bleibt [1.0.3](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/tag/v1.0.3) passend, für DS_B.0.4.23 bleibt 1.0.1 passend. Bei einem anderen Spielbuild schaltet sich die Hotbar mit einer Warnung ab.
+- Windows x64 und Dungeon Settlers **Steam-Build 27594528 (DS_B.0.4.42)**. Für DS_B.0.4.41 bleibt [1.0.4](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/tag/v1.0.4) passend, für DS_B.0.4.29 bleibt [1.0.3](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/tag/v1.0.3) passend, für DS_B.0.4.23 bleibt 1.0.1 passend. Bei einem anderen Spielbuild schaltet sich die Hotbar mit einer Warnung ab.
 - Separat installiertes **BepInEx 6 Unity IL2CPP x64**, getestet mit **6.0.0-be.788+5b766a3**. BepInEx 5 und Mono werden nicht unterstützt.
 - Pro Spielordner nur einen Loader verwenden. Das Paket enthält weder das Spiel noch den Loader.
 
@@ -36,11 +36,13 @@ Wähle deine Tasten selbst in den Spieloptionen. Es gibt kein vorgeschriebenes T
 
 ## Prüfstand und Grenzen
 
-1.0.4 erscheint zusammen mit Delvers Core 0.5.4 und läuft auf dem Spielupdate 4 (DS_B.0.4.41, Steam-Build 27498443). Spielstandformat, Tastenbelegungen, Layout und Grafik sind gegenüber 1.0.3 unverändert. Neu in 1.0.4:
+1.0.5 läuft auf der Spielversion DS_B.0.4.42 (Steam-Build 27594528). Sonst ist gegenüber 1.0.4 nichts verändert.
+
+Der 1.0.5-Build lief ohne Warnungen und Fehler, die 41 Offline-Prüfungen bestanden. Im Spiel geprüft mit BepInEx auf Steam-Build 27594528, zusammen mit Delvers Core 0.5.6.
+
+Die Änderungen von 1.0.4, zusammen mit Delvers Core 0.5.4 für DS_B.0.4.41:
 - Fingerabdruck und Patchziele passen zum Spielupdate 4.
 - Leitet ein Modloader einen Spielstand in einen anderen Ordner, bleiben die Zusatzplätze für Gegenstände erhalten, und das Speichern gelingt.
-
-Der 1.0.4-Build lief ohne Warnungen und Fehler, die 41 Offline-Prüfungen bestanden. Im Spiel geprüft mit BepInEx auf Steam-Build 27498443, zusammen mit Delvers Core 0.5.4.
 
 Die Änderungen von 1.0.3, zusammen mit Delvers Core 0.5.1 für DS_B.0.4.29:
 - Eine Leseschnittstelle für andere Mods: Sie können die Gegenstände auf den beiden zusätzlichen Itemplätzen einer Einheit lesen, ohne die Hotbar als Verweis einzubinden. Typ `DungeonSettlers10Slots.ExtendedHotbarApi`, Methode `ExtraItemKeys(string unitGuid)`.

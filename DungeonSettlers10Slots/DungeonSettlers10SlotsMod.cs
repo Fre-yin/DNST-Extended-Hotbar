@@ -36,10 +36,10 @@ public sealed partial class DungeonSettlers10SlotsMod
     internal static bool RunUiAudits { get; } = Environment.GetCommandLineArgs().Contains(UiAuditArgument);
     internal static bool RunAudits { get; } = RunUiAudits || Environment.GetCommandLineArgs().Contains("--ds-run-item-audits")
         || Environment.GetCommandLineArgs().Contains("--ds-run-audits");
-    // DS_B.0.4.41 code baseline, Steam build 27498443. Executable and metadata
+    // DS_B.0.4.42 code baseline, Steam build 27594528. Executable and metadata
     // must match as a pair; partial patches stay blocked.
-    private const string SupportedHash = "98052613E3EF13AADCC536B8AA1253294A2F708FE89910CA760D732535C889D0";
-    private const string SupportedMetadataHash = "7B9E2F3C1A805DC50EC521BC6195D456D3075E16CE10CFDDF456EFFC6CC2562A";
+    private const string SupportedHash = "294B2D2335C152037E4FE78A3E22B56B8412D765C7CE70B9249E8CA1DF047C49";
+    private const string SupportedMetadataHash = "E6C1ED3E6ED471C20E215D23D45BFBC7397098BD0C8B4746AB3ABF565E887F9A";
 
     internal void StartRuntime(HotbarLog logger, HarmonyLib.Harmony harmony)
     {
@@ -62,11 +62,11 @@ public sealed partial class DungeonSettlers10SlotsMod
         var metadata = Path.Combine(Application.dataPath, "il2cpp_data", "Metadata", "global-metadata.dat");
         if (FileHash(binary) != SupportedHash || FileHash(metadata) != SupportedMetadataHash)
         {
-            Log.Warning("Unbekannte oder nicht zusammengehörige Spieldateien: 10-Slot-Erweiterung deaktiviert; erwartet den geprüften Spielcode aus DS_B.0.4.41 / Steam 27498443 (Spielcode und Metadaten).");
+            Log.Warning("Unbekannte oder nicht zusammengehörige Spieldateien: 10-Slot-Erweiterung deaktiviert; erwartet den geprüften Spielcode aus DS_B.0.4.42 / Steam 27594528 (Spielcode und Metadaten).");
             CompatibilityRejected = true;
             return;
         }
-        Log.Msg("Compatibility fingerprints PASS: DS_B.0.4.41 code baseline / Steam 27498443; native binary and metadata match.");
+        Log.Msg("Compatibility fingerprints PASS: DS_B.0.4.42 code baseline / Steam 27594528; native binary and metadata match.");
 #if BEPINEX
         NativeSaveDictionary.VerifyInterop();
         Log.Msg("BepInEx save dictionary interop PASS: boxed native save record roundtrip before patching.");

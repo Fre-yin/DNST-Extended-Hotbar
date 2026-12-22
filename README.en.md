@@ -4,13 +4,13 @@
 
 Ten active skill slots, a separate basic attack and three item slots for Dungeon Settlers.
 
-**Version 1.0.4 for BepInEx, for game update 4 (DS_B.0.4.41).**
+**Version 1.0.5 for BepInEx, for game version DS_B.0.4.42.**
 
 ## Downloads
 
 | Loader | Mod package |
 | --- | --- |
-| BepInEx | [Extended-Hotbar-BepInEx-1.0.4.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.4/Extended-Hotbar-BepInEx-1.0.4.zip) |
+| BepInEx | [Extended-Hotbar-BepInEx-1.0.5.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.5/Extended-Hotbar-BepInEx-1.0.5.zip) |
 
 The link goes directly to the mod ZIP. Automatically generated source-code archives are not installation packages.
 
@@ -18,7 +18,7 @@ From 1.0.3 on there is only the BepInEx build. For MelonLoader, [Extended-Hotbar
 
 ## Requirements and installation
 
-- Windows x64 and Dungeon Settlers **Steam build 27498443 (DS_B.0.4.41)**. For DS_B.0.4.29, use [1.0.3](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/tag/v1.0.3); for DS_B.0.4.23, use 1.0.1. On any other game build the Hotbar disables itself with a warning.
+- Windows x64 and Dungeon Settlers **Steam build 27594528 (DS_B.0.4.42)**. For DS_B.0.4.41, use [1.0.4](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/tag/v1.0.4); for DS_B.0.4.29, use [1.0.3](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/tag/v1.0.3); for DS_B.0.4.23, use 1.0.1. On any other game build the Hotbar disables itself with a warning.
 - Separately installed **BepInEx 6 Unity IL2CPP x64**, tested with **6.0.0-be.788+5b766a3**. BepInEx 5 and Mono are unsupported.
 - Use one loader per game folder. The package includes neither the game nor a loader.
 
@@ -36,11 +36,13 @@ Choose your own bindings in the game options. There is no required key profile. 
 
 ## Validation and limitations
 
-1.0.4 is released together with Delvers Core 0.5.4 and runs on game update 4 (DS_B.0.4.41, Steam build 27498443). The save format, key bindings, layout and artwork are unchanged from 1.0.3. New in 1.0.4:
+1.0.5 runs on game version DS_B.0.4.42 (Steam build 27594528). Nothing else has changed since 1.0.4.
+
+The 1.0.5 build completed without warnings or errors, and the 41 offline checks passed. Tested in game with BepInEx on Steam build 27594528, together with Delvers Core 0.5.6.
+
+The changes in 1.0.4, released together with Delvers Core 0.5.4 for DS_B.0.4.41:
 - Fingerprint and patch targets match game update 4.
 - When a mod loader routes a save to another folder, the extra item slots are kept and the save succeeds.
-
-The 1.0.4 build completed without warnings or errors, and the 41 offline checks passed. Tested in game with BepInEx on Steam build 27498443, together with Delvers Core 0.5.4.
 
 The changes in 1.0.3, released together with Delvers Core 0.5.1 for DS_B.0.4.29:
 - A read-only interface for other mods: they can read the items on the two additional item slots of a unit without referencing the Hotbar. Type `DungeonSettlers10Slots.ExtendedHotbarApi`, method `ExtraItemKeys(string unitGuid)`.

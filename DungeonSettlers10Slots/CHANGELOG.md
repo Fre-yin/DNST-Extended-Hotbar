@@ -2,6 +2,11 @@
 
 Alle wesentlichen Änderungen an Extended Hotbar werden hier pro veröffentlichter Mod-Version zusammengefasst. MelonLoader- und BepInEx-Ausgaben verwenden dieselbe Versionsnummer und gemeinsame Spiellogik.
 
+## 1.0.5: 22.12.2026
+
+- Läuft mit Dungeon Settlers 0.4.42 (Steam Build 27594528). Auf anderen Spielbuilds schaltet sich die Hotbar mit einer Warnung ab. Für DS_B.0.4.41 bleibt 1.0.4 passend.
+- Unverändert bleiben Tastenbelegung, Layout, Rahmengrafik und Spielstandformat.
+
 ## 1.0.4: 19.12.2026
 
 - Läuft auf dem Spielupdate 4 (DS_B.0.4.41, Steam Build 27498443). Auf anderen Spielbuilds schaltet sich die Hotbar mit einer Warnung ab. Für DS_B.0.4.29 bleibt 1.0.3 passend.

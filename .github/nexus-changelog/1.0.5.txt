@@ -1,0 +1,2 @@
+Runs on Dungeon Settlers 0.4.42 (Steam build 27594528). For 0.4.41, use 1.0.4.
+Key bindings, layout, artwork and save format are unchanged.
