@@ -164,5 +164,8 @@ if (args.Length == 1)
         Check(ItemSlotSaveCodec.Decode(ItemSlotSaveCodec.Encode("{}", state)).Units[id].SequenceEqual(state.Units[id]));
     });
 LocalizationChecks.Run(Test);
+var root = AppContext.BaseDirectory;
+while (!File.Exists(Path.Combine(root, "NuGet.Config")) || !Directory.Exists(Path.Combine(root, "Shared"))) root = Path.GetDirectoryName(root)!;
+GameVersionChecks.Run(Test, root);
 Console.WriteLine($"RESULT {passed} passed, {failed} failed");
 return failed == 0 ? 0 : 1;

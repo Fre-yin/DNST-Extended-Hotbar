@@ -4,9 +4,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <DefineConstants>$(DefineConstants);BEPINEX</DefineConstants>
     <Nullable>disable</Nullable>
+    <!-- Shared/GameRuntimeCheck.cs reads enum numbers from the running game. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>DungeonSettlersHotbar.BepInEx</AssemblyName>
     <RootNamespace>DungeonSettlers10Slots</RootNamespace>
-    <Version>1.0.5</Version>
+    <Version>1.0.6</Version>
     <AssemblyTitle>Extended Hotbar (BepInEx)</AssemblyTitle>
     <Product>Extended Hotbar</Product>
     <Deterministic>true</Deterministic>
@@ -16,10 +18,14 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../DungeonSettlers10Slots/*.cs" Exclude="../DungeonSettlers10Slots/MelonEntry.cs" Link="Shared/%(Filename)%(Extension)" />
+    <!-- The check on an unknown game version: the same files as in Delvers Core, and the list of what the hotbar expects of the game. -->
+    <Compile Include="../Shared/*.cs" Link="Shared/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="GameBaseline.txt" LogicalName="GameBaseline.txt" />
     <Content Include="../DungeonSettlers10Slots/Assets/SkillFrame__sharedassets0_mod_4898.png" Link="DungeonSettlers10SlotsAssets/SkillFrame__sharedassets0_mod_4898.png" CopyToOutputDirectory="PreserveNewest" Condition="Exists('../DungeonSettlers10Slots/Assets/SkillFrame__sharedassets0_mod_4898.png')" />
     <Reference Include="BepInEx.Core"><HintPath>$(GameDir)/BepInEx/core/BepInEx.Core.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="BepInEx.Unity.IL2CPP"><HintPath>$(GameDir)/BepInEx/core/BepInEx.Unity.IL2CPP.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="0Harmony"><HintPath>$(GameDir)/BepInEx/core/0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Mono.Cecil"><HintPath>$(GameDir)/BepInEx/core/Mono.Cecil.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Il2CppInterop.Runtime"><HintPath>$(GameDir)/BepInEx/core/Il2CppInterop.Runtime.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Assembly-CSharp"><HintPath>$(GameDir)/BepInEx/interop/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Il2Cppmscorlib"><HintPath>$(GameDir)/BepInEx/interop/Il2Cppmscorlib.dll</HintPath><Private>false</Private></Reference>

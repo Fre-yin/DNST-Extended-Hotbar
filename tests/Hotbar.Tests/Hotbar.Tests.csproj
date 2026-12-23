@@ -8,6 +8,9 @@
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../Shared/GameBaselineFile.cs" Link="GameBaselineFile.cs" />
+    <Compile Include="../../Shared/GameVersionBackup.cs" Link="GameVersionBackup.cs" />
+    <Compile Include="../../Shared/VersionNoticeTurn.cs" Link="VersionNoticeTurn.cs" />
     <Compile Include="../../DungeonSettlers10Slots/ItemSlotState.cs" Link="ItemSlotState.cs" />
     <Compile Include="../../DungeonSettlers10Slots/ItemSlotLookup.cs" Link="ItemSlotLookup.cs" />
     <Compile Include="../../DungeonSettlers10Slots/SavePathMatch.cs" Link="SavePathMatch.cs" />

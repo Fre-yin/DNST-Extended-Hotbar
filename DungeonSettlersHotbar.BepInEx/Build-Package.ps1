@@ -12,6 +12,17 @@ if ((Test-Path -LiteralPath $destination) -or (Test-Path -LiteralPath $archive))
 }
 dotnet build $project -c Release "-p:GameDir=$GameDir" -p:TreatWarningsAsErrors=true
 if ($LASTEXITCODE -ne 0) { throw 'BepInEx build failed; no package created.' }
+# GameBaseline.txt lists what the hotbar expects of the game. After a change of a patch or a used enum value write it again:
+# Tools/GameBaseline, "write" instead of "same".
+$tool = Join-Path ([IO.Path]::GetTempPath()) ('hotbar-baseline-' + [guid]::NewGuid().ToString('N'))
+try {
+    dotnet build (Join-Path $PSScriptRoot '..\Tools\GameBaseline\GameBaseline.csproj') -c Release -o $tool "-p:GameDir=$GameDir" -v q
+    if ($LASTEXITCODE -ne 0) { throw 'The game baseline tool did not build; no package created.' }
+    $sources = @((Join-Path $PSScriptRoot '..\DungeonSettlers10Slots'), $PSScriptRoot, (Join-Path $PSScriptRoot '..\Shared')) -join ';'
+    & (Join-Path $tool 'GameBaseline.exe') same $GameDir (Join-Path $PSScriptRoot 'GameBaseline.txt') `
+        (Join-Path $PSScriptRoot 'bin\Release\net6.0\DungeonSettlersHotbar.BepInEx.dll') "$sources;-MelonEntry.cs;+KeyInputType:12005-12110"
+    if ($LASTEXITCODE -ne 0) { throw 'GameBaseline.txt is out of date; no package created.' }
+} finally { if (Test-Path -LiteralPath $tool) { Remove-Item -LiteralPath $tool -Recurse -Force } }
 dotnet run --project (Join-Path $PSScriptRoot '..\tests\Hotbar.Tests\Hotbar.Tests.csproj') -c Release
 if ($LASTEXITCODE -ne 0) { throw 'Regression tests failed; no package created.' }
 $dll = Join-Path $PSScriptRoot 'bin\Release\net6.0\DungeonSettlersHotbar.BepInEx.dll'
@@ -61,7 +72,7 @@ Write-Output $archive
 # The package for the Dungeon Settlers Modded loader (its docs/MODDING.md, sections 8 and 9): one folder
 # <id>/ with mod.json, the plugin's files and the license texts. mod.json lists every file's sha256 under
 # platforms.any.files (the loader's key for BepInEx plugins). The entries carry one fixed time, so the
-# same files give the same zip. Only built here, never published.
+# same files give the same zip.
 function Assert-NoLocalPath([byte[]]$Bytes, [string]$Artifact) {
     foreach ($encoding in @([Text.Encoding]::Latin1, [Text.Encoding]::Unicode)) {
         if ($encoding.GetString($Bytes).IndexOf(':\Users\', [StringComparison]::OrdinalIgnoreCase) -ge 0) {

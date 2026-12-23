@@ -47,7 +47,10 @@ public sealed partial class DungeonSettlers10SlotsMod
         runtimeHarmony = harmony;
         stopped = false;
         CompatibilityRejected = false;
-        try { Initialize(); }
+        try
+        {
+            if (GameFits()) Initialize();
+        }
         catch (Exception ex)
         {
             ready = false;
@@ -56,17 +59,27 @@ public sealed partial class DungeonSettlers10SlotsMod
         }
     }
 
-    private void Initialize()
+    // Apart from Initialize, which names types of the game: on a version where one is gone, this must still run and speak.
+    private bool GameFits()
     {
         var binary = Path.Combine(Path.GetDirectoryName(Application.dataPath), "GameAssembly.dll");
         var metadata = Path.Combine(Application.dataPath, "il2cpp_data", "Metadata", "global-metadata.dat");
-        if (FileHash(binary) != SupportedHash || FileHash(metadata) != SupportedMetadataHash)
+        var gameHash = FileHash(binary);
+        if (gameHash != SupportedHash || FileHash(metadata) != SupportedMetadataHash)
         {
+#if BEPINEX
+            if (GameVersionCheck.Passes(gameHash, Log)) return true;
+#endif
             Log.Warning("Unbekannte oder nicht zusammengehörige Spieldateien: 10-Slot-Erweiterung deaktiviert; erwartet den geprüften Spielcode aus DS_B.0.4.42 / Steam 27594528 (Spielcode und Metadaten).");
             CompatibilityRejected = true;
-            return;
+            return false;
         }
         Log.Msg("Compatibility fingerprints PASS: DS_B.0.4.42 code baseline / Steam 27594528; native binary and metadata match.");
+        return true;
+    }
+
+    private void Initialize()
+    {
 #if BEPINEX
         NativeSaveDictionary.VerifyInterop();
         Log.Msg("BepInEx save dictionary interop PASS: boxed native save record roundtrip before patching.");

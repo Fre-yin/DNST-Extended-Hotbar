@@ -1,5 +1,6 @@
 using BepInEx;
 using BepInEx.Unity.IL2CPP;
+using BepInEx.Unity.IL2CPP.Utils.Collections;
 using HarmonyLib;
 using Il2CppInterop.Runtime.Attributes;
 using UnityEngine;
@@ -8,7 +9,7 @@ using UnityEngine.SceneManagement;
 
 namespace DungeonSettlers10Slots;
 
-[BepInPlugin(Id, "Extended Hotbar (BepInEx)", "1.0.5")]
+[BepInPlugin(Id, "Extended Hotbar (BepInEx)", "1.0.6")]
 [BepInProcess("DungeonSettlers.exe")]
 public sealed class Plugin : BasePlugin
 {
@@ -64,6 +65,13 @@ public sealed class HotbarDriver : MonoBehaviour
     {
         runtime = value;
         smokeTest = Environment.GetCommandLineArgs().Contains("--ds-bepinex-smoke-test");
+        // The notice is only a text: a failure there never touches the start.
+        try
+        {
+            var notice = GameVersionCheck.Notice(DungeonSettlers10SlotsMod.Log);
+            if (notice != null) StartCoroutine(notice.WrapToIl2Cpp());
+        }
+        catch (Exception ex) { DungeonSettlers10SlotsMod.Log.Warning("HOTBAR_VERSION_NOTICE_FAILED: " + ex.Message); }
         if (smokeTest) smokeQuitAfter = Time.realtimeSinceStartup + 10;
         sceneLoaded = (Action<Scene, LoadSceneMode>)OnSceneLoaded;
         SceneManager.sceneLoaded += sceneLoaded;

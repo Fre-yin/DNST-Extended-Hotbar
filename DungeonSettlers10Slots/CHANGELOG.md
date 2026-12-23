@@ -2,6 +2,11 @@
 
 Alle wesentlichen Änderungen an Extended Hotbar werden hier pro veröffentlichter Mod-Version zusammengefasst. MelonLoader- und BepInEx-Ausgaben verwenden dieselbe Versionsnummer und gemeinsame Spiellogik.
 
+## 1.0.6: 24.12.2026
+
+- Nach einem Spielupdate prüft sich die Hotbar beim Start selbst und lädt, wenn alles noch passt. Sonst bleibt sie aus wie bisher.
+- Auf einer neuen Spielversion erscheint einmal ein Hinweis, und jeder Spielstand wird vor dem ersten Überschreiben kopiert. Das geht auch ohne Delvers Core.
+
 ## 1.0.5: 22.12.2026
 
 - Läuft mit Dungeon Settlers 0.4.42 (Steam Build 27594528). Auf anderen Spielbuilds schaltet sich die Hotbar mit einer Warnung ab. Für DS_B.0.4.41 bleibt 1.0.4 passend.

@@ -4,13 +4,13 @@
 
 Ten active skill slots, a separate basic attack and three item slots for Dungeon Settlers.
 
-**Version 1.0.5 for BepInEx, for game version DS_B.0.4.42.**
+**Version 1.0.6 for BepInEx, for game version DS_B.0.4.42.**
 
 ## Downloads
 
 | Loader | Mod package |
 | --- | --- |
-| BepInEx | [Extended-Hotbar-BepInEx-1.0.5.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.5/Extended-Hotbar-BepInEx-1.0.5.zip) |
+| BepInEx | [Extended-Hotbar-BepInEx-1.0.6.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.6/Extended-Hotbar-BepInEx-1.0.6.zip) |
 
 The link goes directly to the mod ZIP. Automatically generated source-code archives are not installation packages.
 
@@ -18,7 +18,7 @@ From 1.0.3 on there is only the BepInEx build. For MelonLoader, [Extended-Hotbar
 
 ## Requirements and installation
 
-- Windows x64 and Dungeon Settlers **Steam build 27594528 (DS_B.0.4.42)**. For DS_B.0.4.41, use [1.0.4](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/tag/v1.0.4); for DS_B.0.4.29, use [1.0.3](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/tag/v1.0.3); for DS_B.0.4.23, use 1.0.1. On any other game build the Hotbar disables itself with a warning.
+- Windows x64 and Dungeon Settlers **Steam build 27594528 (DS_B.0.4.42)**. For DS_B.0.4.41, use [1.0.4](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/tag/v1.0.4); for DS_B.0.4.29, use [1.0.3](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/tag/v1.0.3); for DS_B.0.4.23, use 1.0.1. On a newer game build the Hotbar checks itself at the start and loads when everything still fits. Otherwise it disables itself with a warning.
 - Separately installed **BepInEx 6 Unity IL2CPP x64**, tested with **6.0.0-be.788+5b766a3**. BepInEx 5 and Mono are unsupported.
 - Use one loader per game folder. The package includes neither the game nor a loader.
 
@@ -35,6 +35,10 @@ Native defaults and saved bindings are preserved. Additional skill and item acti
 Choose your own bindings in the game options. There is no required key profile. Existing binding conflicts are not automatically cleared; adjust the affected actions individually if needed.
 
 ## Validation and limitations
+
+1.0.6 checks itself at the start after a game update and loads when everything still fits. On a new game version a note appears once, and each save is copied before it is overwritten for the first time. This also works without Delvers Core.
+
+The 1.0.6 build completed without warnings or errors, and the 48 offline checks passed. Tested in game with BepInEx on Steam build 27594528, together with Delvers Core 0.5.7.
 
 1.0.5 runs on game version DS_B.0.4.42 (Steam build 27594528). Nothing else has changed since 1.0.4.
 

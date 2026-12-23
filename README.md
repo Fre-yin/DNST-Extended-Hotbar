@@ -4,13 +4,13 @@
 
 Zehn aktive Fähigkeitsplätze, ein separater Basisangriff und drei Gegenstandsplätze für Dungeon Settlers.
 
-**Version 1.0.5 für BepInEx, für die Spielversion DS_B.0.4.42.**
+**Version 1.0.6 für BepInEx, für die Spielversion DS_B.0.4.42.**
 
 ## Downloads
 
 | Loader | Mod-Paket |
 | --- | --- |
-| BepInEx | [Extended-Hotbar-BepInEx-1.0.5.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.5/Extended-Hotbar-BepInEx-1.0.5.zip) |
+| BepInEx | [Extended-Hotbar-BepInEx-1.0.6.zip](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/download/v1.0.6/Extended-Hotbar-BepInEx-1.0.6.zip) |
 
 Der Link führt direkt zum Mod-ZIP. Die automatisch erzeugten Quellcode-Archive sind keine Installationspakete.
 
@@ -18,7 +18,7 @@ Ab 1.0.3 gibt es nur noch die BepInEx-Ausgabe. Für MelonLoader bleibt [Extended
 
 ## Voraussetzungen und Installation
 
-- Windows x64 und Dungeon Settlers **Steam-Build 27594528 (DS_B.0.4.42)**. Für DS_B.0.4.41 bleibt [1.0.4](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/tag/v1.0.4) passend, für DS_B.0.4.29 bleibt [1.0.3](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/tag/v1.0.3) passend, für DS_B.0.4.23 bleibt 1.0.1 passend. Bei einem anderen Spielbuild schaltet sich die Hotbar mit einer Warnung ab.
+- Windows x64 und Dungeon Settlers **Steam-Build 27594528 (DS_B.0.4.42)**. Für DS_B.0.4.41 bleibt [1.0.4](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/tag/v1.0.4) passend, für DS_B.0.4.29 bleibt [1.0.3](https://github.com/Fre-yin/DNST-Extended-Hotbar/releases/tag/v1.0.3) passend, für DS_B.0.4.23 bleibt 1.0.1 passend. Auf einem neueren Spielbuild prüft sich die Hotbar beim Start selbst und lädt, wenn alles noch passt. Sonst schaltet sie sich mit einer Warnung ab.
 - Separat installiertes **BepInEx 6 Unity IL2CPP x64**, getestet mit **6.0.0-be.788+5b766a3**. BepInEx 5 und Mono werden nicht unterstützt.
 - Pro Spielordner nur einen Loader verwenden. Das Paket enthält weder das Spiel noch den Loader.
 
@@ -35,6 +35,10 @@ Native Standardtasten und bereits gespeicherte Belegungen bleiben erhalten. Zus�
 Wähle deine Tasten selbst in den Spieloptionen. Es gibt kein vorgeschriebenes Tastenprofil. Bereits vorhandene Belegungskonflikte werden nicht automatisch bereinigt; passe bei Bedarf die betroffenen Aktionen einzeln an.
 
 ## Prüfstand und Grenzen
+
+1.0.6 prüft sich nach einem Spielupdate beim Start selbst und lädt, wenn alles noch passt. Auf einer neuen Spielversion erscheint einmal ein Hinweis, und jeder Spielstand wird vor dem ersten Überschreiben kopiert. Das geht auch ohne Delvers Core.
+
+Der 1.0.6-Build lief ohne Warnungen und Fehler, die 48 Offline-Prüfungen bestanden. Im Spiel geprüft mit BepInEx auf Steam-Build 27594528, zusammen mit Delvers Core 0.5.7.
 
 1.0.5 läuft auf der Spielversion DS_B.0.4.42 (Steam-Build 27594528). Sonst ist gegenüber 1.0.4 nichts verändert.
 

@@ -84,6 +84,10 @@ internal static class SaveItemExtension
             if (context.CampaignPrepared) return true;
             try
             {
+#if BEPINEX
+                // Copies only on a game version the hotbar was not checked with (GameVersionCheck).
+                DungeonSettlersDelvers.Core.GameVersionBackup.Before(Path.GetFullPath(path), DungeonSettlersDelvers.Core.GameVersionBackup.Saves);
+#endif
                 contents = ItemSlotSaveCodec.Encode(contents, context.State?.Copy());
                 context.CampaignPrepared = true;
                 return true;

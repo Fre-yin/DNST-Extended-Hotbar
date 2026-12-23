@@ -1,4 +1,4 @@
-# Extended Hotbar: BepInEx 1.0.5
+# Extended Hotbar: BepInEx 1.0.6
 
 Zehn aktive Skill-Slots, separater Basisangriff und drei Item-Slots für
 Dungeon Settlers. Ab 1.0.3 gibt es nur noch diese BepInEx-Ausgabe; für
@@ -69,6 +69,12 @@ mit None, Shift, Ctrl und Alt. Unter BepInEx wurde außerdem eine Kampagne gelad
 und die Hotbar mit ihren Tastennamen geprüft.
 In beiden Loadern wurden Kampagnen gemeinsam mit Dungeon Settlers Delvers: Core 0.4.1
 und Frieren 0.4.1 geladen; beide erkennen die Hotbar 1.0.2 als kompatibel.
+
+1.0.6 prüft sich nach einem Spielupdate beim Start selbst und lädt, wenn alles
+noch passt. Auf einer neuen Spielversion erscheint einmal ein Hinweis, und jeder
+Spielstand wird vor dem ersten Überschreiben kopiert. Der Build lief ohne
+Warnungen und Fehler, 48 Offline-Prüfungen bestanden. Im Spiel geprüft mit BepInEx
+auf Steam-Build 27594528, zusammen mit Delvers Core 0.5.7.
 
 1.0.5 läuft auf der Spielversion DS_B.0.4.42 (Steam-Build 27594528). Sonst ist
 gegenüber 1.0.4 nichts verändert. Der Build lief ohne Warnungen und Fehler, 41
@@ -144,6 +150,11 @@ bindings, key names per keyboard layout, localization, frame lifetime, loader ca
 and None/Shift/Ctrl/Alt context-menu routing; a loaded campaign passed the key-name check.
 Under both loaders, campaigns were loaded alongside Delvers Core 0.4.1 and Frieren 0.4.1;
 both recognize Hotbar 1.0.2 as compatible.
+1.0.6 checks itself at the start after a game update and loads when everything
+still fits. On a new game version a note appears once, and each save is copied
+before it is overwritten for the first time. The build completed without
+warnings or errors and 48 offline checks passed. Tested in game with BepInEx on
+Steam build 27594528, together with Delvers Core 0.5.7.
 1.0.5 runs on game version DS_B.0.4.42 (Steam build 27594528). Nothing else has
 changed since 1.0.4. The build completed without warnings or errors and 41
 offline checks passed. Tested in game with BepInEx on Steam build 27594528,

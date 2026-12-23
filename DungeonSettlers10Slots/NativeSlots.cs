@@ -75,6 +75,9 @@ internal static class ContainerSlotsLoaded
     }
 }
 
+#if BEPINEX
+[DungeonSettlersDelvers.Core.ReplacesGameData(typeof(UnitQuickSlotContainer), typeof(QuickSlotData), typeof(QuickSlotSaveData))]
+#endif
 [HarmonyPatch(typeof(UnitQuickSlotContainer), nameof(UnitQuickSlotContainer.Serialize))]
 internal static class ContainerSlotsSaved
 {
@@ -103,6 +106,9 @@ internal static class MutateSlots
     static void Prefix(QuickSlotData __instance) => SlotStorage.Ensure(__instance);
 }
 
+#if BEPINEX
+[DungeonSettlersDelvers.Core.ReplacesGameData(typeof(QuickSlotData), typeof(QuickSlotSaveData))]
+#endif
 [HarmonyPatch(typeof(QuickSlotData), nameof(QuickSlotData.Deserialize))]
 internal static class LoadSlots
 {
@@ -116,6 +122,9 @@ internal static class LoadSlots
     }
 }
 
+#if BEPINEX
+[DungeonSettlersDelvers.Core.ReplacesGameData(typeof(QuickSlotData), typeof(QuickSlotSaveData))]
+#endif
 [HarmonyPatch(typeof(QuickSlotData), nameof(QuickSlotData.Serialize))]
 internal static class SaveSlots
 {

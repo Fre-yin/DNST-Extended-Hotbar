@@ -1,0 +1,2 @@
+After a game update, the hotbar checks itself at the start and loads when everything still fits. Otherwise it stays off as before.
+On a new game version a note appears once, and each save is copied before it is overwritten for the first time. This also works without Delvers Core.
